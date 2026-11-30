@@ -126,7 +126,7 @@ function AppContent() {
   };
 
   return (
-    <div className="reference-ui min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+    <div className="reference-ui min-h-screen antialiased selection:bg-[#287C68] selection:text-white">
       <ToastNotification message={toastMessage} />
 
       <Navbar />

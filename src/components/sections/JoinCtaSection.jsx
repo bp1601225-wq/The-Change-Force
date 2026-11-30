@@ -3,7 +3,7 @@ import { Heart, Handshake } from 'lucide-react';
 
 export default function JoinCtaSection({ onOpenPartner, onOpenDonate }) {
   return (
-    <section className="py-20 bg-gradient-to-tr from-emerald-900 via-teal-900 to-slate-900 text-white relative overflow-hidden">
+    <section className="py-20 bg-gradient-to-tr from-emerald-900 via-emerald-900 to-slate-900 text-white relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}

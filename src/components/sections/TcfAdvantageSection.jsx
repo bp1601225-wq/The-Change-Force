@@ -38,9 +38,9 @@ export default function TcfAdvantageSection() {
                 <motion.div
                   variants={fadeInUp}
                   whileHover={{ y: -8 }}
-                  className="p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm hover:border-sky-200 hover:shadow-xl transition-all group"
+                  className="p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm hover:border-emerald-200 hover:shadow-xl transition-all group"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-sky-600/20 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-emerald-600/20 group-hover:scale-110 transition-transform">
                     <Recycle className="w-7 h-7" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3">We Rethink Resources</h3>

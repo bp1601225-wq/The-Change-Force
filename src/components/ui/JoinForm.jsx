@@ -44,17 +44,17 @@ const stagger = {
 };
 
 const fieldClasses = `
-  w-full rounded-xl border border-[#E5EBE5] bg-[#F8FAF8]
-  px-4 py-4 text-sm text-[#193F35] outline-none
-  placeholder:text-[#A1ADA3]
+  w-full rounded-xl border border-[#D6E2DA] bg-[#F7FAF7]
+  px-4 py-4 text-sm text-[#103F3E] outline-none
+  placeholder:text-[#637C78]
   transition-all duration-300
-  hover:border-[#A8BEAA]
-  focus:border-[#47795C] focus:bg-white
-  focus:ring-4 focus:ring-[#47795C]/[0.07]
+  hover:border-[#E3F0E7]
+  focus:border-[#287C68] focus:bg-white
+  focus:ring-4 focus:ring-[#287C68]/[0.07]
 `;
 
 const labelClasses =
-  'mb-2.5 block text-xs font-medium text-[#536A5C]';
+  'mb-2.5 block text-xs font-medium text-[#637C78]';
 
 export default function JoinForm() {
   const [form, setForm] = useState(initialState);
@@ -129,14 +129,14 @@ export default function JoinForm() {
       {/* INTRO PANEL */}
       <motion.aside
         variants={reveal}
-        className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#123F36] p-8 text-white sm:p-10 lg:p-12"
+        className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#103F3E] p-8 text-white sm:p-10 lg:p-12"
       >
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/[0.08]" />
         <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/[0.08]" />
 
         <div className="relative z-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-2">
-            <Sparkles size={13} className="text-[#D9EAA9]" />
+            <Sparkles size={13} className="text-[#D99A35]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.17em] text-white/80">
               Be part of the change
             </span>
@@ -144,7 +144,7 @@ export default function JoinForm() {
 
           <h3 className="mt-12 max-w-sm text-4xl font-semibold leading-[1.12] tracking-[-0.045em] sm:text-[46px]">
             Your next step could{' '}
-            <span className="font-serif font-normal italic text-[#D9EAA9]">
+            <span className="font-serif font-normal italic text-[#D99A35]">
               change lives.
             </span>
           </h3>
@@ -159,13 +159,13 @@ export default function JoinForm() {
             whileInView={{ width: 64 }}
             viewport={{ once: false }}
             transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="mt-9 h-[3px] rounded-full bg-[#D9EAA9]"
+            className="mt-9 h-[3px] rounded-full bg-[#D99A35]"
           />
         </div>
 
         <div className="relative z-10 mt-14">
           <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#D9EAA9]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#D99A35]">
               <HandHeart size={21} strokeWidth={1.6} />
             </div>
 
@@ -193,15 +193,15 @@ export default function JoinForm() {
       >
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#729078]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#287C68]">
               Let's get acquainted
             </p>
 
-            <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[#173E36]">
+            <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[#103F3E]">
               Start a conversation.
             </h3>
 
-            <p className="mt-2 text-sm text-[#849188]">
+            <p className="mt-2 text-sm text-[#637C78]">
               A few details will help us get to know you.
             </p>
           </div>
@@ -212,7 +212,7 @@ export default function JoinForm() {
         <div className="space-y-7">
           {/* PERSONAL DETAILS */}
           <motion.div variants={reveal}>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#829487]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               01 / Personal details
             </p>
 
@@ -287,7 +287,7 @@ export default function JoinForm() {
 
           {/* INVOLVEMENT */}
           <motion.div variants={reveal}>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#829487]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               02 / Your involvement
             </p>
 
@@ -319,7 +319,7 @@ export default function JoinForm() {
 
           {/* MESSAGE */}
           <motion.div variants={reveal}>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#829487]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               03 / Your message
             </p>
 
@@ -369,9 +369,9 @@ export default function JoinForm() {
         {/* SUBMIT */}
         <motion.div
           variants={reveal}
-          className="mt-8 flex flex-col justify-between gap-5 border-t border-[#EDF1ED] pt-7 sm:flex-row sm:items-center"
+          className="mt-8 flex flex-col justify-between gap-5 border-t border-[#F7FAF7] pt-7 sm:flex-row sm:items-center"
         >
-          <p className="max-w-[260px] text-xs leading-6 text-[#99A59B]">
+          <p className="max-w-[260px] text-xs leading-6 text-[#637C78]">
             Your details are kept private and will only be used to respond
             to your enquiry.
           </p>
@@ -381,7 +381,7 @@ export default function JoinForm() {
             disabled={isSubmitting}
             whileHover={!isSubmitting ? { y: -3 } : {}}
             whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-            className="inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl bg-[#174B3C] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#28664F] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl bg-[#103F3E] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#287C68] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Submitting...' : 'Submit your interest'}
             {!isSubmitting && <MoveUpRight size={17} />}

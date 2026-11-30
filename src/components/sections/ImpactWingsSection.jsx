@@ -37,7 +37,7 @@ return (
     }`}
   >
     {activeWing === 'env' && (
-      <motion.div layoutId="activeWingBg" className="absolute inset-0 bg-sky-600 rounded-2xl z-0" />
+      <motion.div layoutId="activeWingBg" className="absolute inset-0 bg-emerald-600 rounded-2xl z-0" />
     )}
     <span className="relative z-10 flex items-center gap-2">
       <Recycle className="w-4 h-4" /> Environmental Impact
@@ -94,7 +94,7 @@ return (
             </div>
           </div>
         </div>
-        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-50 to-teal-100/50 p-8 rounded-3xl border border-emerald-100 flex flex-col justify-between h-full">
+        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-50 to-emerald-100/50 p-8 rounded-3xl border border-emerald-100 flex flex-col justify-between h-full">
           <div>
             <h4 className="font-bold text-slate-900 text-lg mb-2">Wing Mission</h4>
             <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -114,7 +114,7 @@ return (
     {activeWing === 'env' && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 text-sky-600 font-bold text-xs uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 text-emerald-600 font-bold text-xs uppercase tracking-wider">
             <Recycle className="w-4 h-4" /> Environmental Protection & Upcycling
           </div>
           <h3 className="text-3xl font-extrabold text-slate-900">Environmental Impact Wing</h3>
@@ -123,20 +123,20 @@ return (
           </p>
           <div className="space-y-3 pt-2">
             <div className="flex items-start gap-3 text-slate-700 font-medium">
-              <CheckCircle2 className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
               <span>Plastic pollution reduction and drainage blockage prevention.</span>
             </div>
             <div className="flex items-start gap-3 text-slate-700 font-medium">
-              <CheckCircle2 className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
               <span>Community environmental education & climate-conscious practices.</span>
             </div>
             <div className="flex items-start gap-3 text-slate-700 font-medium">
-              <CheckCircle2 className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
               <span>Resource recovery and circular economy initiatives.</span>
             </div>
           </div>
         </div>
-        <div className="lg:col-span-5 bg-gradient-to-br from-sky-50 to-indigo-100/50 p-8 rounded-3xl border border-sky-100 flex flex-col justify-between h-full">
+        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-50 to-emerald-100/50 p-8 rounded-3xl border border-emerald-100 flex flex-col justify-between h-full">
           <div>
             <h4 className="font-bold text-slate-900 text-lg mb-2">Wing Mission</h4>
             <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -145,7 +145,7 @@ return (
           </div>
           <button
             onClick={() => onOpenPartner()}
-            className="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition-all text-center"
+            className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all text-center"
           >
             Join Eco Initiatives
           </button>
@@ -178,7 +178,7 @@ return (
             </div>
           </div>
         </div>
-        <div className="lg:col-span-5 bg-gradient-to-br from-amber-50 to-orange-100/50 p-8 rounded-3xl border border-amber-200 flex flex-col justify-between h-full">
+        <div className="lg:col-span-5 bg-gradient-to-br from-amber-50 to-amber-100/50 p-8 rounded-3xl border border-amber-200 flex flex-col justify-between h-full">
           <div>
             <h4 className="font-bold text-slate-900 text-lg mb-2">Wing Mission</h4>
             <p className="text-slate-600 text-sm leading-relaxed mb-6">

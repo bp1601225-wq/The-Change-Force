@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export default function ImpactAreaCard({ title, description, path, points, icon: Icon, accentClass }) {
   const accentStyles = {
     emerald: 'from-emerald-100 to-emerald-50 text-emerald-700',
-    sky: 'from-sky-100 to-sky-50 text-sky-700',
+    sky: 'from-emerald-100 to-emerald-50 text-emerald-700',
     amber: 'from-amber-100 to-amber-50 text-amber-700',
   };
 

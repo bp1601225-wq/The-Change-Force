@@ -23,8 +23,8 @@ icon: Recycle,
 title: "Protecting Our Environment",
 description:
 "Encouraging communities to reduce waste, recycle and take better care of the environment.",
-color: "text-cyan-300",
-background: "bg-cyan-400/10",
+color: "text-emerald-300",
+background: "bg-emerald-400/10",
 },
 {
 icon: Sprout,
@@ -37,7 +37,7 @@ background: "bg-amber-400/10",
 ];
 
 return (
-<section className="relative isolate overflow-hidden bg-[#071B19] text-white">
+<section className="relative isolate overflow-hidden bg-[#103F3E] text-white">
 {/* Background */}
 <div className="absolute inset-0 -z-10">
 <motion.div
@@ -63,12 +63,12 @@ duration: 14,
 repeat: Infinity,
 ease: "easeInOut",
 }}
-className="absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-teal-400 blur-[140px]"
+className="absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-emerald-400 blur-[140px]"
 />
 
 <div className="absolute inset-0 bg-[radial-gradient(#ffffff0b_1px,transparent_1px)] [background-size:32px_32px] opacity-30" />
 
-<div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#071B19]/80" />
+<div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#103F3E]/80" />
 </div>
 
 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -110,7 +110,7 @@ Making a Difference.
     whileHover={{ y: -3 }}
     whileTap={{ scale: 0.97 }}
     onClick={() => onOpenPartner?.()}
-    className="group inline-flex items-center gap-3 rounded-xl bg-emerald-300 px-7 py-4 text-sm font-bold text-[#071B19] transition-colors hover:bg-emerald-200"
+    className="group inline-flex items-center gap-3 rounded-xl bg-emerald-300 px-7 py-4 text-sm font-bold text-[#103F3E] transition-colors hover:bg-emerald-200"
   >
     Get Involved Today
 
@@ -132,9 +132,9 @@ Making a Difference.
 {/* Supporting Message */}
 <div className="mt-16 flex items-center gap-4 border-t border-white/10 pt-7">
   <div className="flex -space-x-2">
-    <div className="h-8 w-8 rounded-full border-2 border-[#071B19] bg-emerald-400" />
-    <div className="h-8 w-8 rounded-full border-2 border-[#071B19] bg-teal-300" />
-    <div className="h-8 w-8 rounded-full border-2 border-[#071B19] bg-amber-300" />
+    <div className="h-8 w-8 rounded-full border-2 border-[#103F3E] bg-emerald-400" />
+    <div className="h-8 w-8 rounded-full border-2 border-[#103F3E] bg-emerald-300" />
+    <div className="h-8 w-8 rounded-full border-2 border-[#103F3E] bg-amber-300" />
   </div>
 
   <p className="text-xs leading-5 text-slate-400">

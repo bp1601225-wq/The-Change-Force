@@ -1,4 +1,5 @@
 
+import { motion } from 'framer-motion';
 import {
   Eye,
   Target,
@@ -36,7 +37,7 @@ const statements = [
     description:
       'We envision a world where individuals can fulfil their potential, communities can prosper and sustainable practices create opportunities for generations to come.',
     icon: Eye,
-    theme: 'sky',
+    theme: 'emerald',
   },
 ];
 
@@ -80,7 +81,7 @@ const impactAreas = [
     title: 'Environmental Impact',
     description:
       'Promoting environmental responsibility, resource recovery and sustainable communities.',
-    color: 'sky',
+    color: 'emerald',
   },
   {
     icon: Sprout,
@@ -100,7 +101,7 @@ export default function MissionVisionPage() {
         description="Everything we do at The Change Force is guided by a clear purpose: empowering people, strengthening communities and creating a more sustainable future."
       />
 
-      <main className="overflow-hidden bg-white">
+      <main className="mission-page overflow-hidden bg-white">
 
         {/* INTRODUCTION */}
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -191,35 +192,29 @@ export default function MissionVisionPage() {
                 const isMission = item.theme === 'emerald';
 
                 return (
-                  <article
+                  <motion.article
                     key={item.number}
-                    className={`relative overflow-hidden rounded-[2rem] border p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:p-11 ${
-                      isMission
-                        ? 'border-emerald-200 bg-white'
-                        : 'border-sky-200 bg-white'
-                    }`}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5 }}
+                    className="relative border-t border-slate-200 py-8 sm:py-10"
                   >
-                    <div
-                      className={`absolute -right-16 -top-16 h-56 w-56 rounded-full ${
-                        isMission ? 'bg-emerald-50' : 'bg-sky-50'
-                      }`}
-                    />
-
                     <div className="relative">
                       <div className="flex items-center justify-between">
                         <span
                           className={`text-sm font-black tracking-[0.2em] ${
-                            isMission ? 'text-emerald-600' : 'text-sky-600'
+                            isMission ? 'text-emerald-600' : 'text-emerald-600'
                           }`}
                         >
                           {item.number}
                         </span>
 
                         <div
-                          className={`flex h-16 w-16 items-center justify-center rounded-2xl ${
+                          className={`flex h-14 w-14 items-center justify-center rounded-full ${
                             isMission
                               ? 'bg-emerald-100 text-emerald-700'
-                              : 'bg-sky-100 text-sky-700'
+                              : 'bg-emerald-100 text-emerald-700'
                           }`}
                         >
                           <Icon className="h-8 w-8" />
@@ -228,7 +223,7 @@ export default function MissionVisionPage() {
 
                       <p
                         className={`mt-10 text-sm font-bold uppercase tracking-[0.18em] ${
-                          isMission ? 'text-emerald-700' : 'text-sky-700'
+                          isMission ? 'text-emerald-700' : 'text-emerald-700'
                         }`}
                       >
                         {item.subtitle}
@@ -238,13 +233,13 @@ export default function MissionVisionPage() {
                         {item.title}
                       </h3>
 
-                      <p className="mt-7 text-xl font-bold leading-relaxed text-slate-800">
+                      <p className="mt-7 text-lg font-medium leading-relaxed text-slate-800">
                         {item.text}
                       </p>
 
                       <div
                         className={`my-7 h-1 w-14 rounded-full ${
-                          isMission ? 'bg-emerald-500' : 'bg-sky-500'
+                          isMission ? 'bg-emerald-500' : 'bg-emerald-500'
                         }`}
                       />
 
@@ -252,7 +247,7 @@ export default function MissionVisionPage() {
                         {item.description}
                       </p>
                     </div>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>
@@ -282,14 +277,18 @@ export default function MissionVisionPage() {
             {impactAreas.map(({ icon: Icon, title, description, color }) => {
               const styles = {
                 emerald: 'bg-emerald-100 text-emerald-700',
-                sky: 'bg-sky-100 text-sky-700',
+                sky: 'bg-emerald-100 text-emerald-700',
                 amber: 'bg-amber-100 text-amber-700',
               };
 
               return (
-                <div
+                <motion.div
                   key={title}
-                  className="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45 }}
+                  className="group border-t border-slate-200 py-7 transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${styles[color]}`}>
                     <Icon className="h-7 w-7" />
@@ -302,7 +301,7 @@ export default function MissionVisionPage() {
                   <p className="mt-4 leading-7 text-slate-600">
                     {description}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>

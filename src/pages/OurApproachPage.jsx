@@ -33,7 +33,7 @@ const steps = [
       'We investigate approaches that combine creativity, research, technology, local knowledge, and sustainable practices to shape practical responses.',
     outcome: 'Creative and practical solutions.',
     icon: Lightbulb,
-    accent: 'sky',
+    accent: 'emerald',
   },
   {
     number: '03',
@@ -53,7 +53,7 @@ const steps = [
       'We aim to translate promising ideas into structured activities and projects suited to available resources and community needs.',
     outcome: 'Projects that respond to real needs.',
     icon: Rocket,
-    accent: 'violet',
+    accent: 'emerald',
   },
   {
     number: '05',
@@ -63,7 +63,7 @@ const steps = [
       'We assess our activities, document lessons learned, and use evidence to improve our work and guide future initiatives.',
     outcome: 'Continuous learning and lasting impact.',
     icon: BarChart3,
-    accent: 'rose',
+    accent: 'emerald',
   },
 ];
 
@@ -73,25 +73,10 @@ const accentStyles = {
     number: 'text-emerald-600',
     line: 'bg-emerald-500',
   },
-  sky: {
-    icon: 'bg-sky-50 text-sky-700 ring-sky-100',
-    number: 'text-sky-600',
-    line: 'bg-sky-500',
-  },
   amber: {
-    icon: 'bg-amber-50 text-amber-700 ring-amber-100',
+    icon: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
     number: 'text-amber-600',
     line: 'bg-amber-500',
-  },
-  violet: {
-    icon: 'bg-violet-50 text-violet-700 ring-violet-100',
-    number: 'text-violet-600',
-    line: 'bg-violet-500',
-  },
-  rose: {
-    icon: 'bg-rose-50 text-rose-700 ring-rose-100',
-    number: 'text-rose-600',
-    line: 'bg-rose-500',
   },
 };
 
@@ -125,7 +110,7 @@ export default function OurApproachPage() {
       {/* Introduction */}
       <section className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-emerald-50 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-sky-50 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-emerald-50 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
@@ -166,7 +151,7 @@ export default function OurApproachPage() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="rounded-[2rem] bg-slate-950 p-8 text-white sm:p-10">
+            <div className="bg-slate-950 p-8 text-white sm:p-10">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
                   The Change Force
@@ -188,19 +173,9 @@ export default function OurApproachPage() {
                 </p>
               </div>
 
-              <div className="mt-10 flex items-center gap-3 border-t border-white/10 pt-6">
-                <div className="flex -space-x-2">
-                  {['bg-emerald-400', 'bg-sky-400', 'bg-amber-400'].map(
-                    (color, index) => (
-                      <span
-                        key={index}
-                        className={`h-9 w-9 rounded-full border-4 border-slate-950 ${color}`}
-                      />
-                    ),
-                  )}
-                </div>
-                <span className="text-sm text-slate-300">
-                  People. Ideas. Collective action.
+              <div className="mt-10 border-t border-white/10 pt-6">
+                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-300">
+                  Talent / Environment / Agriculture
                 </span>
               </div>
             </div>
@@ -239,7 +214,7 @@ export default function OurApproachPage() {
             className="relative"
           >
             {/* Connecting line on larger screens */}
-            <div className="absolute bottom-0 left-[2.25rem] top-0 hidden w-px bg-gradient-to-b from-emerald-300 via-sky-300 to-rose-300 lg:left-1/2 lg:block lg:-translate-x-1/2" />
+            <div className="absolute bottom-0 left-[2.25rem] top-0 hidden w-px bg-gradient-to-b from-emerald-300 via-emerald-300 to-emerald-300 lg:left-1/2 lg:block lg:-translate-x-1/2" />
 
             <div className="space-y-7">
               {steps.map((step, index) => {
@@ -255,9 +230,8 @@ export default function OurApproachPage() {
                       isEven ? '' : 'lg:[&>div:first-child]:order-2'
                     }`}
                   >
-                    {/* Step card */}
                     <div
-                      className={`group relative rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-slate-200/60 sm:p-8 ${
+                      className={`group relative border-l-2 border-emerald-200 bg-transparent py-4 pl-6 transition duration-300 hover:-translate-y-1 sm:py-6 sm:pl-8 ${
                         isEven ? 'lg:mr-8' : 'lg:ml-8'
                       }`}
                     >
@@ -296,7 +270,7 @@ export default function OurApproachPage() {
                     </div>
 
                     {/* Timeline marker */}
-                    <div className={`absolute left-9 top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full border-4 border-white ${styles.line} shadow-md lg:left-1/2 lg:flex lg:-translate-x-1/2`} />
+                    <div className={`absolute left-9 top-1/2 hidden h-4 w-4 -translate-y-1/2 rounded-full border-4 border-white ${styles.line} lg:left-1/2 lg:flex lg:-translate-x-1/2`} />
 
                     {/* Supporting visual */}
                     <div
@@ -325,7 +299,7 @@ export default function OurApproachPage() {
       {/* Closing statement */}
       <section className="relative overflow-hidden bg-slate-950 px-4 py-20 sm:px-6 lg:px-8">
         <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -352,7 +326,7 @@ export default function OurApproachPage() {
 
           <Link
             to="/join-the-change"
-            className="mt-9 inline-flex items-center gap-3 rounded-xl bg-emerald-500 px-7 py-4 text-sm font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-emerald-400"
+            className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#103F3E] transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-50"
           >
             Partner With Us
             <ArrowRight className="h-4 w-4" />

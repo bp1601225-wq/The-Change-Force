@@ -41,7 +41,7 @@ export default function AboutSection() {
                   </div>
     
                   <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                       <Globe2 className="w-5 h-5" />
                     </div>
                     <h3 className="font-bold text-slate-900 text-lg">Resource Recovery</h3>
@@ -56,7 +56,7 @@ export default function AboutSection() {
                     <p className="text-slate-500 text-sm">Connecting resilient farming techniques directly with market growth.</p>
                   </div>
     
-                  <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-900 text-white shadow-md space-y-3">
+                  <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-900 text-white shadow-md space-y-3">
                     <div className="w-10 h-10 rounded-xl bg-white/20 text-amber-300 flex items-center justify-center font-bold">
                       <Award className="w-5 h-5" />
                     </div>

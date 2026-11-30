@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
-import Logo from '../../assets/image.png';
 
 const links = [
   { label: 'Home', to: '/' },
@@ -29,9 +28,9 @@ function NavigationLinks({ onNavigate, mobile = false }) {
             className={({ isActive }) =>
               `group relative block py-2 text-[14px] font-medium transition-colors duration-300 ${
                 isActive
-                  ? 'text-emerald-800'
-                  : 'text-slate-600 hover:text-emerald-800'
-              } ${mobile ? 'w-full border-b border-emerald-900/[0.06] py-4 text-base' : ''}`
+                  ? 'text-[#103F3E]'
+                  : 'text-[#637C78] hover:text-[#287C68]'
+              } ${mobile ? 'w-full border-b border-[#103F3E]/[0.08] py-4 text-base' : ''}`
             }
           >
             {({ isActive }) => (
@@ -39,7 +38,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
                 {label}
                 {!mobile && (
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-emerald-700 transition-all duration-300 ${
+                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#287C68] transition-all duration-300 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
@@ -53,8 +52,8 @@ function NavigationLinks({ onNavigate, mobile = false }) {
       <Link
         to="/join-the-change"
         onClick={onNavigate}
-        className={`group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-800 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-emerald-900 hover:shadow-lg hover:shadow-emerald-900/15 ${
-          mobile ? 'mt-5 w-full py-4' : 'ml-4'
+        className={`group inline-flex items-center justify-center gap-2 rounded-full bg-[#103F3E] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#287C68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99A35] ${
+          mobile ? 'mt-5 w-full py-4' : 'ml-2 xl:ml-4'
         }`}
       >
         Get involved
@@ -72,7 +71,7 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-emerald-950/[0.06] bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-[#103F3E]/[0.08] bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
 
         {/* Brand */}
@@ -83,20 +82,21 @@ export default function Navbar() {
           className="group flex shrink-0 items-center gap-3"
         >
           <img
-            src={Logo}
+            src="/tcf-mark.png"
             alt=""
-            className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-10 w-16 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            decoding="async"
           />
 
-          <span className="text-[17px] font-bold tracking-tight text-[#17372A] sm:text-lg">
+          <span className="text-[17px] font-semibold tracking-tight text-[#103F3E] sm:text-lg">
             The Change Force
-            <span className="ml-1 text-emerald-700">.</span>
+            <span className="ml-1 text-[#D99A35]">.</span>
           </span>
         </Link>
 
         {/* Desktop navigation */}
         <nav
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden items-center gap-5 xl:gap-8 lg:flex"
           aria-label="Main navigation"
         >
           <NavigationLinks onNavigate={closeMenu} />
@@ -108,7 +108,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-900 transition-colors hover:bg-emerald-100 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E3F0E7] text-[#103F3E] transition-colors hover:bg-[#E3F0E7] lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -133,7 +133,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-emerald-950/[0.06] bg-white lg:hidden"
+            className="overflow-hidden border-t border-[#103F3E]/[0.08] bg-white lg:hidden"
           >
             <div className="mx-auto max-w-7xl px-6 pb-7 pt-3">
               <NavigationLinks onNavigate={closeMenu} mobile />

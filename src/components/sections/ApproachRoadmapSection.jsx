@@ -33,7 +33,7 @@ export default function ApproachRoadmapSection() {
                 {/* Step 2 */}
                 <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
-                    <span className="text-3xl font-black text-sky-400">02</span>
+                    <span className="text-3xl font-black text-emerald-400">02</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Explore Solutions</h3>
                     <p className="text-slate-400 text-xs leading-relaxed">
                       Investigating approaches combining creativity, research, technology, and local knowledge.
@@ -66,7 +66,7 @@ export default function ApproachRoadmapSection() {
                 {/* Step 5 */}
                 <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
-                    <span className="text-3xl font-black text-sky-400">05</span>
+                    <span className="text-3xl font-black text-emerald-400">05</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Learn & Improve</h3>
                     <p className="text-slate-400 text-xs leading-relaxed">
                       Assessing results and using evidence to continuously refine and expand future impact.

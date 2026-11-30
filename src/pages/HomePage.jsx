@@ -1,5 +1,5 @@
 
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRef } from 'react';
@@ -38,7 +38,7 @@ const stagger = {
 };
 
 const inViewOptions = {
-  once: false,
+  once: true,
   amount: 0.2,
   margin: '0px 0px -10% 0px',
 };
@@ -87,11 +87,6 @@ export default function HomePage() {
   const overviewHeadingRef = useRef(null);
   const overviewCardsRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const pathwaysInView = useInView(pathwaysRef, inViewOptions);
   const aboutImageInView = useInView(aboutImageRef, inViewOptions);
   const aboutCaptionInView = useInView(aboutCaptionRef, inViewOptions);
@@ -104,17 +99,10 @@ export default function HomePage() {
 
       {/* HERO */}
       <section ref={heroRef} className="home-hero relative isolate overflow-hidden">
-        <motion.img
-          className="home-hero-image"
-          src="https://images.unsplash.com/photo-1551791506-775250793386?auto=format&fit=crop&w=2000&q=90"
-          alt="Community members working together in a green field"
-          style={{ y: heroImageY }}
-          initial={{ scale: 1.1 }}
-          animate={{ scale: [1, 1.025, 1] }}
-          transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-        />
-
-        <div className="home-hero-overlay" />
+        <div className="home-hero-decoration" aria-hidden="true">
+          <span />
+          <span />
+        </div>
 
         <motion.div
           className="home-hero-copy relative z-10"
@@ -162,12 +150,6 @@ export default function HomePage() {
             className="home-hero-note"
             variants={reveal}
           >
-            <div className="home-avatar-stack" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-
             <p>
               <strong>People. Ideas. Possibility.</strong>
               <br />
@@ -178,8 +160,8 @@ export default function HomePage() {
 
         <motion.aside
           className="home-hero-card"
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: 0.8,
             delay: 0.8,
@@ -210,42 +192,42 @@ export default function HomePage() {
         </div>
 
         <motion.div variants={reveal}>
-          <Link to="/departments">
+          <Link className="home-pathways-link" to="/departments">
             Three pathways to change <ArrowRight size={17} />
           </Link>
         </motion.div>
       </motion.section>
 
       {/* ABOUT */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#F1F8F3] via-white to-[#F8FBF8] py-20 sm:py-28">
+      <section className="home-about-section relative isolate overflow-hidden bg-gradient-to-br from-[#F7FAF7] via-white to-[#E3F0E7] py-20 sm:py-28">
 
-        <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-emerald-100/50 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-green-100/40 blur-3xl" />
+        <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#E3F0E7]/70 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#E3F0E7]/50 blur-3xl" />
 
-        <div className="site-shell relative z-10 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="site-shell home-about relative z-10 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
           {/* IMAGE */}
           <motion.div
             ref={aboutImageRef}
-            className="relative"
+            className="home-about-visual"
             initial="hidden"
             animate={aboutImageInView ? 'visible' : 'hidden'}
             variants={revealLeft}
           >
-            <div className="relative overflow-hidden rounded-[2rem] bg-emerald-100 p-2">
-              <motion.img
-                src="https://images.unsplash.com/photo-1536337005238-94b997371b40?auto=format&fit=crop&w=1200&q=85"
-                alt="A young student sharing his ideas"
-                loading="lazy"
-                className="h-[420px] w-full rounded-[1.6rem] object-cover sm:h-[520px]"
-                whileHover={{ scale: 1.035 }}
-                transition={{ duration: 0.7 }}
-              />
+            <div className="home-about-art">
+              <span className="home-about-art-index">TCF / 01</span>
+              <p>
+                Every idea
+                <br />
+                can take <em>root.</em>
+              </p>
+              <span className="home-about-art-rule" />
+              <span className="home-about-art-caption">People · Planet · Possibility</span>
             </div>
 
             <motion.div
               ref={aboutCaptionRef}
-              className="absolute -bottom-7 left-5 right-5 rounded-2xl bg-white/95 p-6 shadow-[0_15px_45px_-25px_rgba(16,80,54,0.25)] backdrop-blur-sm sm:left-10 sm:right-10"
+              className="home-about-caption"
               initial={false}
               animate={{
                 opacity: aboutCaptionInView ? 1 : 0,
@@ -253,11 +235,11 @@ export default function HomePage() {
               }}
               transition={{ delay: 0.25, duration: 0.7 }}
             >
-              <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#287C68]">
                 Who we are
               </span>
 
-              <p className="text-lg font-medium leading-relaxed text-slate-800">
+              <p className="text-lg font-medium leading-relaxed text-[#103F3E]">
                 Every individual has potential. Every idea can spark change.
               </p>
             </motion.div>
@@ -266,32 +248,32 @@ export default function HomePage() {
           {/* ABOUT CONTENT */}
           <motion.div
             ref={aboutContentRef}
-            className="pt-5 lg:pt-0"
+            className="home-about-copy pt-5 lg:pt-0"
             initial="hidden"
             animate={aboutContentInView ? 'visible' : 'hidden'}
             variants={stagger}
           >
             <motion.p
               variants={reveal}
-              className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700"
+              className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#287C68]"
             >
-              <span className="h-1.5 w-7 rounded-full bg-emerald-600" />
+              <span className="h-1.5 w-7 rounded-full bg-[#D99A35]" />
               About The Change Force
             </motion.p>
 
             <motion.h2
               variants={reveal}
-              className="mb-7 text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl"
+              className="mb-7 text-4xl font-semibold leading-tight tracking-tight text-[#103F3E] sm:text-5xl"
             >
               We turn potential into
-              <span className="block font-serif italic font-normal text-emerald-700">
+              <span className="block font-serif italic font-normal text-[#287C68]">
                 opportunity.
               </span>
             </motion.h2>
 
             <motion.p
               variants={reveal}
-              className="mb-5 text-lg leading-8 text-slate-600"
+              className="mb-5 text-lg leading-8 text-[#637C78]"
             >
               The Change Force empowers people, nurtures talent, and creates
               practical opportunities for communities to thrive.
@@ -299,7 +281,7 @@ export default function HomePage() {
 
             <motion.p
               variants={reveal}
-              className="mb-9 text-base leading-8 text-slate-500"
+              className="mb-9 text-base leading-8 text-[#637C78]"
             >
               From hands-on learning and environmental care to agricultural
               innovation, we bring people and ideas together to build a more
@@ -308,7 +290,7 @@ export default function HomePage() {
 
             <motion.div variants={reveal}>
               <Link
-                className="group inline-flex items-center gap-3 rounded-full bg-emerald-700 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-900/15"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#103F3E] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#287C68] hover:shadow-lg hover:shadow-[#103F3E]/15"
                 to="/about"
               >
                 Read more
@@ -323,10 +305,9 @@ export default function HomePage() {
       </section>
 
       {/* OVERVIEW */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#FFF8E9] via-[#FFFCF5] to-[#F1F7F1] py-20 sm:py-28">
+      <section className="home-overview relative isolate overflow-hidden bg-gradient-to-br from-white via-[#F7FAF7] to-[#E3F0E7] py-20 sm:py-28">
 
-        <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[100px]" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-emerald-200/30 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#E3F0E7]/70 blur-[110px]" />
 
         <div className="site-shell relative z-10">
 
@@ -341,18 +322,18 @@ export default function HomePage() {
             <div>
               <motion.p
                 variants={reveal}
-                className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-800"
+                className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#287C68]"
               >
-                <span className="h-px w-9 bg-emerald-700" />
+                <span className="h-px w-9 bg-[#D99A35]" />
                 Explore The Change Force
               </motion.p>
 
               <motion.h2
                 variants={reveal}
-                className="text-4xl font-semibold leading-[1.12] tracking-tight text-[#172C24] sm:text-5xl lg:text-6xl"
+                className="text-4xl font-semibold leading-[1.12] tracking-tight text-[#103F3E] sm:text-5xl lg:text-6xl"
               >
                 Get to know
-                <span className="mt-1 block font-serif font-normal italic text-emerald-800">
+                <span className="mt-1 block font-serif font-normal italic text-[#287C68]">
                   our work.
                 </span>
               </motion.h2>
@@ -360,7 +341,7 @@ export default function HomePage() {
 
             <motion.p
               variants={reveal}
-              className="max-w-md pb-1 text-[15px] leading-7 text-slate-600"
+              className="max-w-md pb-1 text-[15px] leading-7 text-[#637C78]"
             >
               Discover who we are, where we focus, how we work, and the many
               ways you can be part of lasting change.
@@ -370,7 +351,7 @@ export default function HomePage() {
           {/* CARDS */}
           <motion.div
             ref={overviewCardsRef}
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="home-overview-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             initial="hidden"
             animate={overviewCardsInView ? 'visible' : 'hidden'}
             variants={stagger}
@@ -379,31 +360,29 @@ export default function HomePage() {
               <motion.article
                 key={card.number}
                 variants={reveal}
-                whileHover={{ y: -6 }}
-                className="group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.4rem] bg-white/75 p-7 transition-colors duration-300 hover:bg-white sm:p-8"
+                whileHover={{ y: -3 }}
+                className="home-overview-card group relative flex min-h-[285px] flex-col p-7 sm:p-8"
               >
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#F2F6EC] transition-transform duration-700 group-hover:scale-125" />
-
                 <div className="relative mb-auto flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-[0.18em] text-emerald-800">
+                  <span className="text-xs font-bold tracking-[0.18em] text-[#287C68]">
                     {card.number}
                   </span>
 
-                  <span className="h-2 w-2 rounded-full bg-amber-400 transition-transform duration-300 group-hover:scale-150" />
+                  <span className="h-2 w-2 rounded-full bg-[#D99A35] transition-transform duration-300 group-hover:scale-125" />
                 </div>
 
                 <div className="relative mt-12">
-                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#1B3027]">
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#103F3E]">
                     {card.title}
                   </h3>
 
-                  <p className="mb-7 text-[13px] leading-6 text-slate-600">
+                  <p className="mb-7 text-[13px] leading-6 text-[#637C78]">
                     {card.description}
                   </p>
 
                   <Link
                     to={card.to}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 transition-all duration-300 group-hover:gap-3"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#287C68] transition-all duration-300 group-hover:gap-3"
                   >
                     {card.label}
                     <ArrowRight
@@ -412,8 +391,6 @@ export default function HomePage() {
                     />
                   </Link>
                 </div>
-
-                <div className="absolute bottom-0 left-7 right-7 h-[2px] origin-left scale-x-0 bg-emerald-700/70 transition-transform duration-500 group-hover:scale-x-100 sm:left-8 sm:right-8" />
               </motion.article>
             ))}
           </motion.div>

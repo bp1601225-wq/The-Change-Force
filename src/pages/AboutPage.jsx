@@ -108,11 +108,11 @@ export default function AboutPage() {
         description="The Change Force (TCF) is a non-governmental organization committed to empowering people, nurturing talents, protecting the environment, and advancing agricultural innovation to create sustainable and meaningful change in society."
       />
 
-      <main className="about-page overflow-hidden bg-white text-[#174B3E]">
+      <main className="about-page overflow-hidden bg-white text-[#103F3E]">
         {/* ABOUT */}
-        <section className="relative bg-gradient-to-br from-[#F0F8F3] via-white to-[#E7F5EF] px-5 py-24 sm:px-8 lg:py-36">
+        <section className="relative bg-gradient-to-br from-[#F7FAF7] via-white to-[#E3F0E7] px-5 py-24 sm:px-8 lg:py-36">
           <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-teal-100/50 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-emerald-100/50 blur-3xl" />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-20 lg:grid-cols-2 lg:gap-24">
             <motion.div
@@ -131,17 +131,17 @@ export default function AboutPage() {
 
               <motion.h2
                 variants={reveal}
-                className="max-w-xl text-4xl font-semibold leading-[1.2] tracking-tight text-[#174B3E] sm:text-5xl lg:text-[3.7rem]"
+                className="max-w-xl text-4xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] sm:text-5xl lg:text-[3.7rem]"
               >
                 Every possibility deserves an{' '}
-                <span className="bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
                   opportunity to thrive.
                 </span>
               </motion.h2>
 
               <motion.div
                 variants={reveal}
-                className="mt-9 max-w-xl space-y-7 text-[16px] leading-[2] text-[#60776B]
+                className="mt-9 max-w-xl space-y-7 text-[16px] leading-[2] text-[#637C78]
                 rounded-lg bg-amber-50 p-6  
                 "
               >
@@ -175,7 +175,7 @@ export default function AboutPage() {
               <motion.div variants={reveal}>
                 <Link
                   to="/join-the-change"
-                  className="group mt-11 inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-emerald-700 to-teal-600 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group mt-11 inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-600 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   Be part of the change
                   <ArrowRight
@@ -195,9 +195,9 @@ export default function AboutPage() {
               className="relative"
             >
               <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-emerald-200/50 blur-3xl" />
-              <div className="absolute -bottom-10 -left-10 h-52 w-52 rounded-full bg-teal-200/40 blur-3xl" />
+              <div className="absolute -bottom-10 -left-10 h-52 w-52 rounded-full bg-emerald-200/40 blur-3xl" />
 
-              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#145343] via-[#176C58] to-[#208B72] px-8 py-12 text-white sm:px-12 sm:py-16">
+              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#103F3E] via-[#287C68] to-[#287C68] px-8 py-12 text-white sm:px-12 sm:py-16">
                 <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
                 <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full border border-white/10" />
 
@@ -242,7 +242,7 @@ export default function AboutPage() {
         </section>
 
         {/* STATEMENT */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#E6F5ED] via-[#F4FAF6] to-[#DDF2E9] px-5 py-28 sm:px-8 lg:py-36">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#E3F0E7] via-[#F7FAF7] to-[#E3F0E7] px-5 py-28 sm:px-8 lg:py-36">
           <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-3xl" />
 
           <motion.div
@@ -258,17 +258,17 @@ export default function AboutPage() {
 
             <motion.p
               variants={reveal}
-              className="text-lg font-semibold leading-[1.35] tracking-widest leading-relaxed text-[#174B3E]"
+              className="text-lg font-semibold leading-[1.35] tracking-widest leading-relaxed text-[#103F3E]"
             >
               We are more than an organization.
-              <span className="mt-2 block bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
                 We are a force for positive change.
               </span>
             </motion.p>
 
             <motion.div
               variants={reveal}
-              className="mx-auto mt-10 h-1 w-16 rounded-full bg-gradient-to-r from-emerald-600 to-teal-400"
+              className="mx-auto mt-10 h-1 w-16 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400"
             />
 
             <motion.p
@@ -299,17 +299,17 @@ export default function AboutPage() {
 
               <motion.h2
                 variants={reveal}
-                className="mt-6 text-2xl font-semibold leading-[1.2] tracking-tight text-[#174B3E] "
+                className="mt-6 text-2xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] "
               >
                 Three departments.
-                <span className="block bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
                   One shared mission.
                 </span>
               </motion.h2>
 
               <motion.p
                 variants={reveal}
-                className="mt-7 max-w-xl text-base leading-8 text-[#60776B]"
+                className="mt-7 max-w-xl text-base leading-8 text-[#637C78]"
               >
                 We focus on three areas where knowledge, innovation and
                 collective action can create meaningful and lasting impact.
@@ -337,20 +337,20 @@ export default function AboutPage() {
                         {pillar.number}
                       </span>
 
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-50 to-teal-100 text-emerald-700 transition-all duration-300 group-hover:scale-110 group-hover:from-emerald-600 group-hover:to-teal-500 group-hover:text-white">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-700 transition-all duration-300 group-hover:scale-110 group-hover:from-emerald-600 group-hover:to-emerald-500 group-hover:text-white">
                         <Icon size={25} strokeWidth={1.5} />
                       </div>
                     </div>
 
-                    <h3 className="mt-9 text-2xl font-semibold tracking-tight text-[#174B3E]">
+                    <h3 className="mt-9 text-2xl font-semibold tracking-tight text-[#103F3E]">
                       {pillar.title}
                     </h3>
 
-                    <p className="mt-3 text-sm font-semibold text-teal-700">
+                    <p className="mt-3 text-sm font-semibold text-emerald-700">
                       {pillar.subtitle}
                     </p>
 
-                    <p className="mt-6 text-[15px] leading-[2] text-[#60776B]">
+                    <p className="mt-6 text-[15px] leading-[2] text-[#637C78]">
                       {pillar.description}
                     </p>
 
@@ -358,7 +358,7 @@ export default function AboutPage() {
                       {pillar.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full bg-gradient-to-r from-emerald-50 to-teal-50 px-3 py-2 text-xs font-medium text-emerald-800"
+                          className="rounded-full bg-gradient-to-r from-emerald-50 to-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800"
                         >
                           {tag}
                         </span>
@@ -372,9 +372,9 @@ export default function AboutPage() {
         </section>
 
         {/* MISSION & VISION */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#103F34] via-[#17634F] to-[#16836B] px-5 py-24 text-white sm:px-8 lg:py-36">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#103F3E] via-[#287C68] to-[#287C68] px-5 py-24 text-white sm:px-8 lg:py-36">
           <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-emerald-300/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-teal-200/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-emerald-200/10 blur-3xl" />
 
           <div className="relative mx-auto max-w-7xl">
             <motion.div
@@ -447,7 +447,7 @@ export default function AboutPage() {
         </section>
 
         {/* CORE VALUES */}
-        <section className="bg-gradient-to-br from-[#F0F8F3] via-white to-[#E8F5EF] px-5 py-24 sm:px-8 lg:py-36">
+        <section className="bg-gradient-to-br from-[#F7FAF7] via-white to-[#E3F0E7] px-5 py-24 sm:px-8 lg:py-36">
           <div className="mx-auto max-w-7xl">
             <motion.div
               variants={stagger}
@@ -465,10 +465,10 @@ export default function AboutPage() {
 
               <motion.h2
                 variants={reveal}
-                className="mt-6 text-4xl font-semibold leading-[1.2] tracking-tight text-[#174B3E] sm:text-5xl"
+                className="mt-6 text-4xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] sm:text-5xl"
               >
                 The values behind
-                <span className="block bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
                   everything we do.
                 </span>
               </motion.h2>
@@ -487,15 +487,15 @@ export default function AboutPage() {
                   variants={reveal}
                   className="group"
                 >
-                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 transition-all duration-300 group-hover:-translate-y-1 group-hover:from-emerald-600 group-hover:to-teal-500 group-hover:text-white">
+                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-emerald-100 text-emerald-700 transition-all duration-300 group-hover:-translate-y-1 group-hover:from-emerald-600 group-hover:to-emerald-500 group-hover:text-white">
                     <Icon size={24} strokeWidth={1.6} />
                   </div>
 
-                  <h3 className="text-lg font-semibold text-[#174B3E]">
+                  <h3 className="text-lg font-semibold text-[#103F3E]">
                     {title}
                   </h3>
 
-                  <p className="mt-4 text-[15px] leading-[1.9] text-[#60776B]">
+                  <p className="mt-4 text-[15px] leading-[1.9] text-[#637C78]">
                     {description}
                   </p>
                 </motion.div>

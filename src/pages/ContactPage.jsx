@@ -100,12 +100,12 @@ export default function ContactPage() {
 
             <motion.h1
               variants={reveal}
-              className="mt-8 max-w-5xl text-[clamp(2.9rem,7vw,6.5rem)] font-semibold leading-[0.99] tracking-[-0.065em] text-[#123F3A]"
+              className="mt-8 max-w-5xl text-[clamp(2.65rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-[#103F3E]"
             >
               Every great change
               <br />
               begins with a{' '}
-              <span className="font-serif font-normal italic text-[#729477]">
+              <span className="font-serif font-normal italic text-[#287C68]">
                 conversation.
               </span>
             </motion.h1>
@@ -114,7 +114,7 @@ export default function ContactPage() {
               variants={reveal}
               className="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"
             >
-              <p className="max-w-xl text-base leading-8 text-[#6B7D75] sm:text-lg">
+              <p className="max-w-xl text-base leading-8 text-[#637C78] sm:text-lg">
                 Have a question, an idea, or a partnership in mind?
                 We would love to hear from you. Let's explore how
                 we can make a difference together.
@@ -122,7 +122,7 @@ export default function ContactPage() {
 
               <a
                 href="#contact-form"
-                className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-[#B8C9B9] pb-2 text-sm font-semibold text-[#174B3C] transition-colors hover:border-[#174B3C]"
+                className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-[#D6E2DA] pb-2 text-sm font-semibold text-[#103F3E] transition-colors hover:border-[#103F3E]"
               >
                 Send us a message
                 <ArrowUpRight
@@ -137,7 +137,7 @@ export default function ContactPage() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 1, delay: 0.5, ease }}
-            className="mt-16 h-px origin-left bg-[#E6ECE6] sm:mt-20"
+            className="mt-16 h-px origin-left bg-[#D6E2DA] sm:mt-20"
           />
         </div>
       </section>
@@ -164,11 +164,11 @@ export default function ContactPage() {
                 </span>
               </div>
 
-              <h2 className="mt-6 max-w-sm text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#123F3A] sm:text-4xl">
+              <h2 className="mt-6 max-w-sm text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#103F3E] sm:text-4xl">
                 Let's make something meaningful happen.
               </h2>
 
-              <p className="mt-5 max-w-md text-sm leading-7 text-[#788A80]">
+              <p className="mt-5 max-w-md text-sm leading-7 text-[#637C78]">
                 Whether you are interested in our initiatives,
                 seeking a partnership, or simply want to learn
                 more about our work, our doors are open.
@@ -181,25 +181,25 @@ export default function ContactPage() {
                   <motion.div
                     key={label}
                     variants={reveal}
-                    className="group flex gap-5 border-t border-[#E9EEE9] py-6 last:border-b"
+                    className="group flex gap-5 border-t border-[#D6E2DA] py-6 last:border-b"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F6EF] text-[#287C68] transition-colors duration-300 group-hover:bg-[#174B3C] group-hover:text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E3F0E7] text-[#287C68] transition-colors duration-300 group-hover:bg-[#103F3E] group-hover:text-white">
                       <Icon size={19} strokeWidth={1.7} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#829487]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#637C78]">
                         {label}
                       </p>
-                      <p className="mt-1.5 break-words text-sm font-semibold text-[#234A3C]">
+                      <p className="mt-1.5 break-words text-sm font-semibold text-[#103F3E]">
                         {value}
                       </p>
-                      <p className="mt-1 text-xs leading-6 text-[#98A49B]">
+                      <p className="mt-1 text-xs leading-6 text-[#637C78]">
                         {description}
                       </p>
                     </div>
 
-                    <span className="ml-auto hidden text-xs text-[#B2C0B4] sm:block">
+                    <span className="ml-auto hidden text-xs text-[#637C78] sm:block">
                       0{index + 1}
                     </span>
                   </motion.div>
@@ -211,12 +211,12 @@ export default function ContactPage() {
               variants={reveal}
               className="mt-9 flex items-start gap-4"
             >
-              <div className="mt-1 h-8 w-1 shrink-0 rounded-full bg-[#D9EAA9]" />
+              <div className="mt-1 h-8 w-1 shrink-0 rounded-full bg-[#D99A35]" />
               <div>
-                <p className="text-sm font-semibold text-[#174B3C]">
+                <p className="text-sm font-semibold text-[#103F3E]">
                   The Change Force
                 </p>
-                <p className="mt-2 max-w-xs text-xs leading-6 text-[#8A9A8F]">
+                <p className="mt-2 max-w-xs text-xs leading-6 text-[#637C78]">
                   Empowering people. Inspiring innovation.
                   Creating lasting change.
                 </p>
@@ -233,15 +233,15 @@ export default function ContactPage() {
             className="min-w-0"
           >
             <div className="mb-9">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#729477]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#287C68]">
                 Your message matters
               </p>
 
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[#123F3A] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[#103F3E] sm:text-4xl">
                 Start a conversation.
               </h2>
 
-              <p className="mt-3 max-w-lg text-sm leading-7 text-[#87968C]">
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#637C78]">
                 Tell us a little about yourself and what you have
                 in mind. Our team would be glad to hear from you.
               </p>
@@ -253,7 +253,7 @@ export default function ContactPage() {
       </section>
 
       {/* WHY CONNECT */}
-      <section className="bg-[#F6F9F4] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <section className="bg-[#F7FAF7] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-7xl">
 
           <motion.div
@@ -271,16 +271,16 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <h2 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-[#123F3A] sm:text-5xl">
+              <h2 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-[#103F3E] sm:text-5xl">
                 Different strengths.
                 <br />
-                <span className="font-serif font-normal italic text-[#729477]">
+                <span className="font-serif font-normal italic text-[#287C68]">
                   One shared purpose.
                 </span>
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-7 text-[#75877B]">
+            <p className="max-w-md text-sm leading-7 text-[#637C78]">
               We welcome individuals and organisations who share
               our commitment to empowering people and building
               sustainable communities.
@@ -298,29 +298,29 @@ export default function ContactPage() {
               <motion.article
                 key={number}
                 variants={reveal}
-                className="group border-t border-[#DDE7DC] py-8 transition-colors duration-300 hover:border-[#729477] lg:py-10"
+                className="group border-t border-[#D6E2DA] py-8 transition-colors duration-300 hover:border-[#287C68] lg:py-10"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold tracking-[0.15em] text-[#A3B3A3]">
+                  <span className="text-xs font-semibold tracking-[0.15em] text-[#637C78]">
                     {number}
                   </span>
 
                   <Icon
                     size={22}
                     strokeWidth={1.5}
-                    className="text-[#54816A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="text-[#287C68] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                   />
                 </div>
 
-                <h3 className="mt-10 text-xl font-semibold tracking-tight text-[#19483A]">
+                <h3 className="mt-10 text-xl font-semibold tracking-tight text-[#103F3E]">
                   {title}
                 </h3>
 
-                <p className="mt-4 max-w-sm text-sm leading-7 text-[#788A80]">
+                <p className="mt-4 max-w-sm text-sm leading-7 text-[#637C78]">
                   {description}
                 </p>
 
-                <div className="mt-8 h-px w-10 bg-[#C6D7BD] transition-all duration-500 group-hover:w-20 group-hover:bg-[#287C68]" />
+                <div className="mt-8 h-px w-10 bg-[#E3F0E7] transition-all duration-500 group-hover:w-20 group-hover:bg-[#287C68]" />
               </motion.article>
             ))}
           </motion.div>
@@ -334,7 +334,7 @@ export default function ContactPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.8, ease }}
-          className="relative mx-auto max-w-7xl overflow-hidden bg-[#123F36] px-8 py-16 sm:px-14 sm:py-20 lg:px-20"
+          className="relative mx-auto max-w-7xl overflow-hidden bg-[#103F3E] px-8 py-16 sm:px-14 sm:py-20 lg:px-20"
         >
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/[0.09]" />
           <div className="pointer-events-none absolute -right-4 -top-16 h-48 w-48 rounded-full border border-white/[0.08]" />
@@ -342,8 +342,8 @@ export default function ContactPage() {
           <div className="relative z-10 flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <MessageCircle size={17} className="text-[#D9EAA9]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9EAA9]">
+                <MessageCircle size={17} className="text-[#D99A35]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D99A35]">
                   The conversation starts here
                 </span>
               </div>
@@ -352,7 +352,7 @@ export default function ContactPage() {
                 Have an idea?
                 <br />
                 Let's turn it into{' '}
-                <span className="font-serif font-normal italic text-[#D9EAA9]">
+                <span className="font-serif font-normal italic text-[#D99A35]">
                   impact.
                 </span>
               </h2>
@@ -366,12 +366,12 @@ export default function ContactPage() {
 
             <a
               href="#contact-form"
-              className="group inline-flex w-fit shrink-0 items-center gap-5 border-b border-[#D9EAA9]/50 pb-4 text-sm font-semibold text-white transition-colors hover:border-[#D9EAA9]"
+              className="group inline-flex w-fit shrink-0 items-center gap-5 border-b border-[#D99A35]/50 pb-4 text-sm font-semibold text-white transition-colors hover:border-[#D99A35]"
             >
               Start a conversation
               <MoveUpRight
                 size={19}
-                className="text-[#D9EAA9] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="text-[#D99A35] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </a>
           </div>

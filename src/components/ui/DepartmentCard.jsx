@@ -10,16 +10,16 @@ export default function DepartmentCard({
   accentClass,
 }) {
   const accentStyles = {
-    emerald: 'text-[#155D55] bg-[#E3F0E7]',
-    sky: 'text-[#398CA5] bg-[#EAF0FA]',
-    amber: 'text-[#718A43] bg-[#F4F8E9]',
+    emerald: 'text-[#287C68] bg-[#E3F0E7]',
+    sky: 'text-[#287C68] bg-[#E3F0E7]',
+    amber: 'text-[#287C68] bg-[#E3F0E7]',
   };
 
   const iconStyle =
     accentStyles[accentClass] || accentStyles.emerald;
 
   return (
-    <div className="flex h-full flex-col border-l-[3px] border-[#287C68] pl-6 transition-all duration-500 group-hover:border-[#D9EAA9] sm:pl-8 rounded-lg">
+    <div className="flex h-full flex-col border-l-[3px] border-[#287C68] pl-6 transition-all duration-500 group-hover:border-[#D99A35] sm:pl-8 rounded-lg">
       <div
         className={`mb-6 flex h-12 w-12 items-center justify-center rounded-xl ${iconStyle}`}
       >

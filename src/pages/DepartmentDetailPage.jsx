@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ArrowRight, GraduationCap, Recycle, Sprout } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -93,34 +94,67 @@ export default function DepartmentDetailPage() {
         description={department.intro}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-          <div className="flex items-center gap-4">
-            <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${department.accent === 'emerald' ? 'bg-emerald-100 text-emerald-700' : department.accent === 'sky' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}`}>
-              <Icon className="h-7 w-7" />
+      <section className="px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+          >
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E3F0E7] text-[#287C68]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#287C68]">
+                {department.title}
+              </p>
             </div>
-            <h2 className="text-2xl font-black text-slate-900">{department.title}</h2>
-          </div>
 
-          <p className="mt-6 text-lg leading-relaxed text-slate-700">{department.description}</p>
+            <div className="mt-8 max-w-3xl space-y-5">
+              {department.description.split('\n\n').map((paragraph) => (
+                <p key={paragraph} className="text-base leading-8 text-[#637C78]">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {department.focusAreas.map((area) => (
-              <div key={area} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-700">
-                {area}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10">
             <Link
               to={department.link}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#103F3E] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#287C68]"
             >
               {department.cta}
               <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </motion.div>
+
+          <motion.aside
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            aria-labelledby="department-focus-title"
+          >
+            <h2
+              id="department-focus-title"
+              className="border-b border-[#D6E2DA] pb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#287C68]"
+            >
+              Areas of focus
+            </h2>
+            <ul className="divide-y divide-[#D6E2DA]">
+              {department.focusAreas.map((area, index) => (
+                <li
+                  key={area}
+                  className="flex items-center gap-5 py-4 text-sm font-medium text-[#103F3E]"
+                >
+                  <span className="text-xs font-semibold tracking-widest text-[#D99A35]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </motion.aside>
         </div>
       </section>
     </>

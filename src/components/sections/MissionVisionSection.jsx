@@ -35,12 +35,12 @@ export default function MissionVisionSection() {
                 <motion.div
                   variants={fadeInUp}
                   whileHover={{ y: -5 }}
-                  className="p-8 rounded-3xl bg-gradient-to-br from-sky-50/80 via-white to-white border border-sky-100 shadow-sm relative overflow-hidden group"
+                  className="p-8 rounded-3xl bg-gradient-to-br from-emerald-50/80 via-white to-white border border-emerald-100 shadow-sm relative overflow-hidden group"
                 >
-                  <div className="absolute -right-6 -bottom-6 text-sky-600/10 group-hover:scale-110 transition-transform pointer-events-none">
+                  <div className="absolute -right-6 -bottom-6 text-emerald-600/10 group-hover:scale-110 transition-transform pointer-events-none">
                     <Eye className="w-48 h-48" />
                   </div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white mb-6">
                     Our Vision
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 mb-3">A Thriving Tomorrow</h3>
