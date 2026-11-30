@@ -4,7 +4,7 @@ import { fadeInUp, staggerContainer } from '../../constants/animationVariants.js
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 bg-slate-50">
+    <section id="about" className="bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div
                 initial="hidden"
@@ -13,8 +13,8 @@ export default function AboutSection() {
                 variants={staggerContainer}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
               >
-                <motion.div variants={fadeInUp} className="lg:col-span-6 space-y-6">
-                  <div className="inline-block px-3 py-1 rounded-md bg-emerald-100 text-emerald-800 text-sm font-bold uppercase tracking-wider">
+                <motion.div variants={fadeInUp} className="lg:col-span-6 ">
+                  <div className="inline-block px-3 py-1 rounded-md bg-emerald-300 text-emerald-800 text-sm font-bold uppercase tracking-wider rounded-lg ">
                     About The Change Force
                   </div>
                   <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">

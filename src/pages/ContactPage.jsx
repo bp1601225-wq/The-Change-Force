@@ -1,4 +1,5 @@
 
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Mail,
@@ -7,13 +8,30 @@ import {
   MessageCircle,
   Handshake,
   Users,
-  Clock3,
   Globe2,
   Sparkles,
+  MoveUpRight,
 } from 'lucide-react';
 
 import ContactForm from '../components/ui/ContactForm.jsx';
-import PageHeader from '../components/ui/PageHeader.jsx';
+
+const ease = [0.22, 1, 0.36, 1];
+
+const reveal = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.75, ease },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.13 },
+  },
+};
 
 export default function ContactPage() {
   const contactDetails = [
@@ -39,195 +57,326 @@ export default function ContactPage() {
 
   const reasons = [
     {
+      number: '01',
       icon: Handshake,
-      title: 'Partnerships',
-      description: 'Explore opportunities to collaborate with us.',
+      title: 'Build partnerships',
+      description:
+        'Bring your organisation, expertise and resources together with our mission to create meaningful impact.',
     },
-    {
+  {
+      number: '02',
       icon: Users,
-      title: 'Volunteering',
-      description: 'Contribute your skills and make a difference.',
+      title: 'Share your skills',
+      description:
+        'Contribute your time, experience and creativity to initiatives that empower people and communities.',
     },
     {
+      number: '03',
       icon: Globe2,
-      title: 'Community impact',
-      description: 'Help us create meaningful change.',
+      title: 'Create lasting impact',
+      description:
+        'Join a growing community working towards sustainable solutions in education, environment and agriculture.',
     },
   ];
 
   return (
-    <>
-      <PageHeader
-        eyebrow="Let's connect"
-        title="Every great change begins with a conversation."
-        description="Have a question, an idea, or a partnership in mind? We would love to hear from you. Let's explore how we can make a difference together."
-      />
+    <main id="top" className="overflow-hidden bg-white">
 
-      <main className="bg-slate-50">
+      {/* HERO */}
+      <section className="relative px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-32 lg:px-12 lg:pt-36">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={stagger}
+            className="max-w-5xl"
+          >
+            <motion.div variants={reveal} className="flex items-center gap-3">
+              <span className="h-px w-9 bg-[#287C68]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#287C68]">
+                Contact The Change Force
+              </span>
+            </motion.div>
 
-        {/* CONTACT INTRO */}
-        <section className="mx-auto max-w-7xl px-4 pb-12 pt-16 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.5fr]">
+            <motion.h1
+              variants={reveal}
+              className="mt-8 max-w-5xl text-[clamp(2.9rem,7vw,6.5rem)] font-semibold leading-[0.99] tracking-[-0.065em] text-[#123F3A]"
+            >
+              Every great change
+              <br />
+              begins with a{' '}
+              <span className="font-serif font-normal italic text-[#729477]">
+                conversation.
+              </span>
+            </motion.h1>
 
-            {/* LEFT CONTACT PANEL */}
-            <aside className="relative overflow-hidden rounded-[2rem] bg-emerald-950 p-8 text-white sm:p-10">
-
-              {/* Decorative elements */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10" />
-              <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
-              <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">
-                  <Sparkles className="h-4 w-4" />
-                  Get in touch
-                </div>
-
-                <h2 className="mt-8 text-3xl font-black leading-tight sm:text-4xl">
-                  We'd love to hear from you.
-                </h2>
-
-                <p className="mt-5 leading-8 text-emerald-100/80">
-                  Whether you are interested in our initiatives, seeking
-                  a partnership, or simply want to learn more about our work,
-                  our doors are open.
-                </p>
-
-                {/* CONTACT DETAILS */}
-                <div className="mt-12 space-y-7">
-                  {contactDetails.map(({ label, value, icon: Icon, description }) => (
-                    <div key={label} className="flex gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-emerald-300">
-                        <Icon className="h-5 w-5" />
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-300">
-                          {label}
-                        </p>
-
-                        <p className="mt-1 break-words font-semibold text-white">
-                          {value}
-                        </p>
-
-                        <p className="mt-1 text-sm text-emerald-100/60">
-                          {description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-12 border-t border-white/15 pt-8">
-                  <p className="text-sm font-bold text-white">
-                    The Change Force
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-emerald-100/60">
-                    Empowering people. Inspiring innovation. Creating lasting change.
-                  </p>
-                </div>
-              </div>
-            </aside>
-
-            {/* RIGHT FORM PANEL */}
-            <section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:p-12">
-
-              <div className="mb-9">
-                <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
-                  Send us a message
-                </p>
-
-                <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-                  Let's start a conversation.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-slate-500">
-                  Complete the form below and tell us how we can help.
-                  We appreciate your interest in The Change Force.
-                </p>
-              </div>
-
-              <ContactForm />
-            </section>
-
-          </div>
-        </section>
-
-        {/* WHY CONTACT US */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-
-          <div className="mb-12 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-700">
-              Let's work together
-            </p>
-
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-              There are many ways to make a difference.
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
-              We welcome individuals and organizations who share our
-              commitment to empowering people and building sustainable communities.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {reasons.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-                className="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
-              >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
-                  <Icon className="h-6 w-6" />
-                </div>
-
-                <h3 className="mt-7 text-xl font-black text-slate-950">
-                  {title}
-                </h3>
-
-                <p className="mt-3 leading-7 text-slate-600">
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CLOSING BANNER */}
-        <section className="px-4 pb-20 sm:px-6 lg:px-8">
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-emerald-700 px-8 py-14 text-center text-white sm:px-14 sm:py-16">
-
-            <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
-            <div className="pointer-events-none absolute -left-20 -bottom-32 h-80 w-80 rounded-full border border-white/10" />
-
-            <div className="relative z-10 mx-auto max-w-2xl">
-              <MessageCircle className="mx-auto h-10 w-10 text-emerald-200" />
-
-              <h2 className="mt-6 text-3xl font-black sm:text-4xl">
-                Your next conversation could inspire change.
-              </h2>
-
-              <p className="mt-5 leading-7 text-emerald-50/90">
-                Have something meaningful to share? Reach out today.
-                Together, we can turn ideas into action.
+            <motion.div
+              variants={reveal}
+              className="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"
+            >
+              <p className="max-w-xl text-base leading-8 text-[#6B7D75] sm:text-lg">
+                Have a question, an idea, or a partnership in mind?
+                We would love to hear from you. Let's explore how
+                we can make a difference together.
               </p>
 
               <a
-                href="#top"
-                onClick={(event) => {
-                  event.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-7 py-4 font-bold text-emerald-800 transition-all hover:-translate-y-1 hover:bg-emerald-50"
+                href="#contact-form"
+                className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-[#B8C9B9] pb-2 text-sm font-semibold text-[#174B3C] transition-colors hover:border-[#174B3C]"
               >
-                Start a conversation
-                <ArrowUpRight className="h-5 w-5" />
+                Send us a message
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </a>
-            </div>
-          </div>
-        </section>
+            </motion.div>
+          </motion.div>
 
-      </main>
-    </>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, delay: 0.5, ease }}
+            className="mt-16 h-px origin-left bg-[#E6ECE6] sm:mt-20"
+          />
+        </div>
+      </section>
+
+      {/* CONTACT AND FORM */}
+      <section
+        id="contact-form"
+        className="scroll-mt-20 px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32"
+      >
+        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+
+          {/* CONTACT INFORMATION */}
+          <motion.aside
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.15 }}
+          >
+            <motion.div variants={reveal}>
+              <div className="flex items-center gap-2 text-[#287C68]">
+                <Sparkles size={15} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+                  We'd love to connect
+                </span>
+              </div>
+
+              <h2 className="mt-6 max-w-sm text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#123F3A] sm:text-4xl">
+                Let's make something meaningful happen.
+              </h2>
+
+              <p className="mt-5 max-w-md text-sm leading-7 text-[#788A80]">
+                Whether you are interested in our initiatives,
+                seeking a partnership, or simply want to learn
+                more about our work, our doors are open.
+              </p>
+            </motion.div>
+
+            <div className="mt-12">
+              {contactDetails.map(
+                ({ label, value, icon: Icon, description }, index) => (
+                  <motion.div
+                    key={label}
+                    variants={reveal}
+                    className="group flex gap-5 border-t border-[#E9EEE9] py-6 last:border-b"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F6EF] text-[#287C68] transition-colors duration-300 group-hover:bg-[#174B3C] group-hover:text-white">
+                      <Icon size={19} strokeWidth={1.7} />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#829487]">
+                        {label}
+                      </p>
+                      <p className="mt-1.5 break-words text-sm font-semibold text-[#234A3C]">
+                        {value}
+                      </p>
+                      <p className="mt-1 text-xs leading-6 text-[#98A49B]">
+                        {description}
+                      </p>
+                    </div>
+
+                    <span className="ml-auto hidden text-xs text-[#B2C0B4] sm:block">
+                      0{index + 1}
+                    </span>
+                  </motion.div>
+                )
+              )}
+            </div>
+
+            <motion.div
+              variants={reveal}
+              className="mt-9 flex items-start gap-4"
+            >
+              <div className="mt-1 h-8 w-1 shrink-0 rounded-full bg-[#D9EAA9]" />
+              <div>
+                <p className="text-sm font-semibold text-[#174B3C]">
+                  The Change Force
+                </p>
+                <p className="mt-2 max-w-xs text-xs leading-6 text-[#8A9A8F]">
+                  Empowering people. Inspiring innovation.
+                  Creating lasting change.
+                </p>
+              </div>
+            </motion.div>
+          </motion.aside>
+
+          {/* CONTACT FORM */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.12 }}
+            transition={{ duration: 0.8, ease }}
+            className="min-w-0"
+          >
+            <div className="mb-9">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#729477]">
+                Your message matters
+              </p>
+
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[#123F3A] sm:text-4xl">
+                Start a conversation.
+              </h2>
+
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#87968C]">
+                Tell us a little about yourself and what you have
+                in mind. Our team would be glad to hear from you.
+              </p>
+            </div>
+
+            <ContactForm />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WHY CONNECT */}
+      <section className="bg-[#F6F9F4] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+        <div className="mx-auto max-w-7xl">
+
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.2 }}
+            className="mb-16 flex flex-col justify-between gap-7 lg:flex-row lg:items-end"
+          >
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#287C68]" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#287C68]">
+                  Ways to get involved
+                </p>
+              </div>
+
+              <h2 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-[#123F3A] sm:text-5xl">
+                Different strengths.
+                <br />
+                <span className="font-serif font-normal italic text-[#729477]">
+                  One shared purpose.
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-[#75877B]">
+              We welcome individuals and organisations who share
+              our commitment to empowering people and building
+              sustainable communities.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.15 }}
+            className="grid gap-x-12 md:grid-cols-3"
+          >
+            {reasons.map(({ number, icon: Icon, title, description }) => (
+              <motion.article
+                key={number}
+                variants={reveal}
+                className="group border-t border-[#DDE7DC] py-8 transition-colors duration-300 hover:border-[#729477] lg:py-10"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold tracking-[0.15em] text-[#A3B3A3]">
+                    {number}
+                  </span>
+
+                  <Icon
+                    size={22}
+                    strokeWidth={1.5}
+                    className="text-[#54816A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                  />
+                </div>
+
+                <h3 className="mt-10 text-xl font-semibold tracking-tight text-[#19483A]">
+                  {title}
+                </h3>
+
+                <p className="mt-4 max-w-sm text-sm leading-7 text-[#788A80]">
+                  {description}
+                </p>
+
+                <div className="mt-8 h-px w-10 bg-[#C6D7BD] transition-all duration-500 group-hover:w-20 group-hover:bg-[#287C68]" />
+              </motion.article>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.8, ease }}
+          className="relative mx-auto max-w-7xl overflow-hidden bg-[#123F36] px-8 py-16 sm:px-14 sm:py-20 lg:px-20"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/[0.09]" />
+          <div className="pointer-events-none absolute -right-4 -top-16 h-48 w-48 rounded-full border border-white/[0.08]" />
+
+          <div className="relative z-10 flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <MessageCircle size={17} className="text-[#D9EAA9]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9EAA9]">
+                  The conversation starts here
+                </span>
+              </div>
+
+              <h2 className="mt-7 text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+                Have an idea?
+                <br />
+                Let's turn it into{' '}
+                <span className="font-serif font-normal italic text-[#D9EAA9]">
+                  impact.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-lg text-sm leading-7 text-white/65">
+                Every meaningful initiative begins somewhere.
+                Reach out, share your thoughts and let's explore
+                what we can accomplish together.
+              </p>
+            </div>
+
+            <a
+              href="#contact-form"
+              className="group inline-flex w-fit shrink-0 items-center gap-5 border-b border-[#D9EAA9]/50 pb-4 text-sm font-semibold text-white transition-colors hover:border-[#D9EAA9]"
+            >
+              Start a conversation
+              <MoveUpRight
+                size={19}
+                className="text-[#D9EAA9] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </a>
+          </div>
+        </motion.div>
+      </section>
+    </main>
   );
 }

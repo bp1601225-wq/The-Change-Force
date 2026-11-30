@@ -9,7 +9,7 @@ export default function ImpactAreaCard({ title, description, path, points, icon:
   };
 
   return (
-    <article className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="rounded-3xl p-7 transition hover:-translate-y-1">
       <div className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${accentStyles[accentClass] || accentStyles.emerald}`}>
         {Icon ? <Icon className="h-7 w-7" /> : null}
       </div>

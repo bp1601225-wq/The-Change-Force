@@ -12,6 +12,7 @@ import DonateModal from './components/modals/DonateModal.jsx';
 import PartnerVolunteerModal from './components/modals/PartnerVolunteerModal.jsx';
 import Footer from './components/layout/Footer.jsx';
 import Navbar from './components/layout/Navbar.jsx';
+import NewsletterCta from './components/layout/NewsletterCta.jsx';
 import ScrollToTop from './components/ui/ScrollToTop.jsx';
 import ToastNotification from './components/ui/ToastNotification.jsx';
 import {
@@ -125,13 +126,10 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+    <div className="reference-ui min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
       <ToastNotification message={toastMessage} />
 
-      <Navbar
-        onOpenPartner={openPartnerModal}
-        onOpenDonate={openDonateModal}
-      />
+      <Navbar />
 
       <ScrollToTop />
 
@@ -162,6 +160,7 @@ function AppContent() {
             />
           </motion.div>
         </AnimatePresence>
+        <NewsletterCta />
       </main>
 
       <Footer />
