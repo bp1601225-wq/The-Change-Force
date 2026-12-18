@@ -7,6 +7,7 @@ Recycle,
 Sprout,
 Sparkles,
 } from "lucide-react";
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function HeroSection({ onOpenPartner }) {
 const impacts = [
@@ -40,29 +41,15 @@ return (
 <section className="relative isolate overflow-hidden bg-[#103F3E] text-white">
 {/* Background */}
 <div className="absolute inset-0 -z-10">
-<motion.div
-animate={{
-scale: [1, 1.2, 1],
-opacity: [0.12, 0.22, 0.12],
-}}
-transition={{
-duration: 12,
-repeat: Infinity,
-ease: "easeInOut",
-}}
+<motion.div {...sharedReveal()}
+
+
 className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-emerald-500 blur-[130px]"
 />
 
-<motion.div
-animate={{
-scale: [1, 1.3, 1],
-opacity: [0.08, 0.18, 0.08],
-}}
-transition={{
-duration: 14,
-repeat: Infinity,
-ease: "easeInOut",
-}}
+<motion.div {...sharedReveal()}
+
+
 className="absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-emerald-400 blur-[140px]"
 />
 
@@ -75,10 +62,10 @@ className="absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-eme
 <div className="grid min-h-[690px] items-center gap-14 py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
 
 {/* Left Content */}
-<motion.div
-initial={{ opacity: 0, y: 25 }}
-animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.8 }}
+<motion.div {...sharedReveal()}
+
+
+
 className="relative z-10 lg:col-span-7"
 >
 <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-2">
@@ -147,10 +134,10 @@ Making a Difference.
 </motion.div>
 
 {/* Right Content */}
-<motion.div
-initial={{ opacity: 0, x: 35 }}
-animate={{ opacity: 1, x: 0 }}
-transition={{ duration: 0.9, delay: 0.2 }}
+<motion.div {...sharedReveal()}
+
+
+
 className="relative lg:col-span-5"
 >
 {/* Decorative Circles */}
@@ -181,11 +168,11 @@ className="relative lg:col-span-5"
       const Icon = item.icon;
 
       return (
-        <motion.div
+        <motion.div {...sharedReveal()}
           key={item.title}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 + index * 0.15 }}
+          
+          
+          
           className="group flex items-start gap-4 rounded-2xl  p-4 transition-all duration-300 hover:border-emerald-300/25 hover:bg-white/[0.07]"
         >
           <div

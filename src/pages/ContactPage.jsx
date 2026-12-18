@@ -14,24 +14,7 @@ import {
 } from 'lucide-react';
 
 import ContactForm from '../components/ui/ContactForm.jsx';
-
-const ease = [0.22, 1, 0.36, 1];
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75, ease },
-  },
-};
-
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.13 },
-  },
-};
+import { reveal as sharedReveal } from '../utils/utils.js';
 
 export default function ContactPage() {
   const contactDetails = [
@@ -85,21 +68,21 @@ export default function ContactPage() {
       {/* HERO */}
       <section className="relative px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-32 lg:px-12 lg:pt-36">
         <div className="mx-auto max-w-7xl">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
+          <motion.div {...sharedReveal()}
+            
+            
+            
             className="max-w-5xl"
           >
-            <motion.div variants={reveal} className="flex items-center gap-3">
+            <motion.div {...sharedReveal()}  className="flex items-center gap-3">
               <span className="h-px w-9 bg-[#287C68]" />
               <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#287C68]">
                 Contact The Change Force
               </span>
             </motion.div>
 
-            <motion.h1
-              variants={reveal}
+            <motion.h1 {...sharedReveal()}
+              
               className="mt-8 max-w-5xl text-[clamp(2.65rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-[#103F3E]"
             >
               Every great change
@@ -110,8 +93,8 @@ export default function ContactPage() {
               </span>
             </motion.h1>
 
-            <motion.div
-              variants={reveal}
+            <motion.div {...sharedReveal()}
+              
               className="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"
             >
               <p className="max-w-xl text-base leading-8 text-[#637C78] sm:text-lg">
@@ -133,10 +116,10 @@ export default function ContactPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, delay: 0.5, ease }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
             className="mt-16 h-px origin-left bg-[#D6E2DA] sm:mt-20"
           />
         </div>
@@ -150,13 +133,13 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
 
           {/* CONTACT INFORMATION */}
-          <motion.aside
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
+          <motion.aside {...sharedReveal()}
+            
+            
+            
+            
           >
-            <motion.div variants={reveal}>
+            <motion.div {...sharedReveal()} >
               <div className="flex items-center gap-2 text-[#287C68]">
                 <Sparkles size={15} />
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
@@ -178,9 +161,9 @@ export default function ContactPage() {
             <div className="mt-12">
               {contactDetails.map(
                 ({ label, value, icon: Icon, description }, index) => (
-                  <motion.div
+                  <motion.div {...sharedReveal()}
                     key={label}
-                    variants={reveal}
+                    
                     className="group flex gap-5 border-t border-[#D6E2DA] py-6 last:border-b"
                   >
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E3F0E7] text-[#287C68] transition-colors duration-300 group-hover:bg-[#103F3E] group-hover:text-white">
@@ -207,8 +190,8 @@ export default function ContactPage() {
               )}
             </div>
 
-            <motion.div
-              variants={reveal}
+            <motion.div {...sharedReveal()}
+              
               className="mt-9 flex items-start gap-4"
             >
               <div className="mt-1 h-8 w-1 shrink-0 rounded-full bg-[#D99A35]" />
@@ -225,11 +208,11 @@ export default function ContactPage() {
           </motion.aside>
 
           {/* CONTACT FORM */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.12 }}
-            transition={{ duration: 0.8, ease }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="min-w-0"
           >
             <div className="mb-9">
@@ -256,11 +239,11 @@ export default function ContactPage() {
       <section className="bg-[#F7FAF7] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-7xl">
 
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="mb-16 flex flex-col justify-between gap-7 lg:flex-row lg:items-end"
           >
             <div>
@@ -287,17 +270,17 @@ export default function ContactPage() {
             </p>
           </motion.div>
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="grid gap-x-12 md:grid-cols-3"
           >
             {reasons.map(({ number, icon: Icon, title, description }) => (
-              <motion.article
+              <motion.article {...sharedReveal()}
                 key={number}
-                variants={reveal}
+                
                 className="group border-t border-[#D6E2DA] py-8 transition-colors duration-300 hover:border-[#287C68] lg:py-10"
               >
                 <div className="flex items-center justify-between">
@@ -329,11 +312,11 @@ export default function ContactPage() {
 
       {/* FINAL CTA */}
       <section className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.8, ease }}
+        <motion.div {...sharedReveal()}
+          
+          
+          
+          
           className="relative mx-auto max-w-7xl overflow-hidden bg-[#103F3E] px-8 py-16 sm:px-14 sm:py-20 lg:px-20"
         >
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/[0.09]" />

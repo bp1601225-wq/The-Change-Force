@@ -13,6 +13,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import PageHeader from '../components/ui/PageHeader.jsx';
+import { reveal as sharedReveal } from '../utils/utils.js';
 
 const steps = [
   {
@@ -113,11 +114,11 @@ export default function OurApproachPage() {
         <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-emerald-50 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
               <Target className="h-4 w-4" />
@@ -144,11 +145,11 @@ export default function OurApproachPage() {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="relative"
           >
             <div className="bg-slate-950 p-8 text-white sm:p-10">
@@ -188,10 +189,10 @@ export default function OurApproachPage() {
       {/* Five-stage roadmap */}
       <section className="bg-slate-50 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
             className="mx-auto mb-16 max-w-2xl text-center"
           >
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
@@ -206,11 +207,11 @@ export default function OurApproachPage() {
             </p>
           </motion.div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="relative"
           >
             {/* Connecting line on larger screens */}
@@ -223,9 +224,9 @@ export default function OurApproachPage() {
                 const isEven = index % 2 === 0;
 
                 return (
-                  <motion.article
+                  <motion.article {...sharedReveal()}
                     key={step.number}
-                    variants={itemVariants}
+                    
                     className={`relative grid items-center gap-6 lg:grid-cols-2 lg:gap-16 ${
                       isEven ? '' : 'lg:[&>div:first-child]:order-2'
                     }`}
@@ -301,10 +302,10 @@ export default function OurApproachPage() {
         <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <motion.div {...sharedReveal()}
+          
+          
+          
           className="relative mx-auto max-w-4xl text-center"
         >
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">

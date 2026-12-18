@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Recycle, Sprout, Users } from 'lucide-react';
-import { fadeInUp, staggerContainer } from '../../constants/animationVariants.js';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function TcfAdvantageSection() {
   return (
@@ -12,16 +12,16 @@ export default function TcfAdvantageSection() {
                 <p className="text-slate-600 mt-3 text-lg">One Organization. Three Pathways to Sustainable Change.</p>
               </div>
     
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={staggerContainer}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="grid grid-cols-1 md:grid-cols-3 gap-8"
               >
                 {/* 1. We Develop People */}
-                <motion.div
-                  variants={fadeInUp}
+                <motion.div {...sharedReveal()}
+                  
                   whileHover={{ y: -8 }}
                   className="p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm hover:border-emerald-200 hover:shadow-xl transition-all group"
                 >
@@ -35,8 +35,8 @@ export default function TcfAdvantageSection() {
                 </motion.div>
     
                 {/* 2. We Rethink Resources */}
-                <motion.div
-                  variants={fadeInUp}
+                <motion.div {...sharedReveal()}
+                  
                   whileHover={{ y: -8 }}
                   className="p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm hover:border-emerald-200 hover:shadow-xl transition-all group"
                 >
@@ -50,8 +50,8 @@ export default function TcfAdvantageSection() {
                 </motion.div>
     
                 {/* 3. We Explore Better Ways to Grow */}
-                <motion.div
-                  variants={fadeInUp}
+                <motion.div {...sharedReveal()}
+                  
                   whileHover={{ y: -8 }}
                   className="p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm hover:border-amber-300 hover:shadow-xl transition-all group"
                 >

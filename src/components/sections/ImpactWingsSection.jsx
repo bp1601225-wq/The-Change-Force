@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GraduationCap, Recycle, Sprout, CheckCircle2, Cpu } from 'lucide-react';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function ImpactWingsSection({ onOpenPartner }) {
 const [activeWing, setActiveWing] = useState('edu');
@@ -61,12 +62,12 @@ return (
 
 {/* Active Wing Content Card */}
 <AnimatePresence mode="wait">
-  <motion.div
+  <motion.div {...sharedReveal()}
     key={activeWing}
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
+    
+    
     exit={{ opacity: 0, y: -20 }}
-    transition={{ duration: 0.4 }}
+    
     className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-md"
   >
     {activeWing === 'edu' && (

@@ -18,29 +18,7 @@ import { Link } from 'react-router-dom';
 
 import CallToAction from '../components/ui/CallToAction.jsx';
 import PageHeader from '../components/ui/PageHeader.jsx';
-
-const ease = [0.22, 1, 0.36, 1];
-
-const reveal = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75, ease },
-  },
-};
-
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.14 },
-  },
-};
-
-const viewport = {
-  once: false,
-  amount: 0.15,
-};
+import { reveal as sharedReveal } from '../utils/utils.js';
 
 const pillars = [
   {
@@ -115,22 +93,22 @@ export default function AboutPage() {
           <div className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-emerald-100/50 blur-3xl" />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-20 lg:grid-cols-2 lg:gap-24">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
             >
-              <motion.div
-                variants={reveal}
+              <motion.div {...sharedReveal()}
+                
                 className="mb-8 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700"
               >
                 <Sparkles size={17} />
                 About The Change Force
               </motion.div>
 
-              <motion.h2
-                variants={reveal}
+              <motion.h2 {...sharedReveal()}
+                
                 className="max-w-xl text-4xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] sm:text-5xl lg:text-[3.7rem]"
               >
                 Every possibility deserves an{' '}
@@ -139,8 +117,8 @@ export default function AboutPage() {
                 </span>
               </motion.h2>
 
-              <motion.div
-                variants={reveal}
+              <motion.div {...sharedReveal()}
+                
                 className="mt-9 max-w-xl space-y-7 text-[16px] leading-[2] text-[#637C78]
                 rounded-lg bg-amber-50 p-6  
                 "
@@ -172,7 +150,7 @@ export default function AboutPage() {
                 </p>
               </motion.div>
 
-              <motion.div variants={reveal}>
+              <motion.div {...sharedReveal()} >
                 <Link
                   to="/join-the-change"
                   className="group mt-11 inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-600 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -187,11 +165,11 @@ export default function AboutPage() {
             </motion.div>
 
             {/* COMMITMENT */}
-            <motion.div
-              variants={reveal}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="relative"
             >
               <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-emerald-200/50 blur-3xl" />
@@ -245,19 +223,19 @@ export default function AboutPage() {
         <section className="relative overflow-hidden bg-gradient-to-br from-[#E3F0E7] via-[#F7FAF7] to-[#E3F0E7] px-5 py-28 sm:px-8 lg:py-36">
           <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-3xl" />
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="relative mx-auto max-w-5xl text-center"
           >
-            <motion.div variants={reveal}>
+            <motion.div {...sharedReveal()} >
               <Quote className="mx-auto mb-10 h-12 w-12 text-emerald-600" />
             </motion.div>
 
-            <motion.p
-              variants={reveal}
+            <motion.p {...sharedReveal()}
+              
               className="text-lg font-semibold leading-[1.35] tracking-widest leading-relaxed text-[#103F3E]"
             >
               We are more than an organization.
@@ -266,13 +244,13 @@ export default function AboutPage() {
               </span>
             </motion.p>
 
-            <motion.div
-              variants={reveal}
+            <motion.div {...sharedReveal()}
+              
               className="mx-auto mt-10 h-1 w-16 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400"
             />
 
-            <motion.p
-              variants={reveal}
+            <motion.p {...sharedReveal()}
+              
               className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-700"
             >
               The Change Force
@@ -283,22 +261,22 @@ export default function AboutPage() {
         {/* DEPARTMENTS */}
         <section className="bg-white px-5 py-24 sm:px-8 lg:py-36">
           <div className="mx-auto max-w-7xl">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="mb-20 max-w-2xl"
             >
-              <motion.p
-                variants={reveal}
+              <motion.p {...sharedReveal()}
+                
                 className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700"
               >
                 What we do
               </motion.p>
 
-              <motion.h2
-                variants={reveal}
+              <motion.h2 {...sharedReveal()}
+                
                 className="mt-6 text-2xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] "
               >
                 Three departments.
@@ -307,8 +285,8 @@ export default function AboutPage() {
                 </span>
               </motion.h2>
 
-              <motion.p
-                variants={reveal}
+              <motion.p {...sharedReveal()}
+                
                 className="mt-7 max-w-xl text-base leading-8 text-[#637C78]"
               >
                 We focus on three areas where knowledge, innovation and
@@ -316,20 +294,20 @@ export default function AboutPage() {
               </motion.p>
             </motion.div>
 
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="grid gap-14 md:grid-cols-3 md:gap-12"
             >
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
 
                 return (
-                  <motion.article
+                  <motion.article {...sharedReveal()}
                     key={pillar.number}
-                    variants={reveal}
+                    
                     className="group border-t border-emerald-100 pt-8 transition-colors duration-300 hover:border-emerald-500"
                   >
                     <div className="flex items-center justify-between">
@@ -377,22 +355,22 @@ export default function AboutPage() {
           <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-emerald-200/10 blur-3xl" />
 
           <div className="relative mx-auto max-w-7xl">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="mb-20 max-w-2xl"
             >
-              <motion.p
-                variants={reveal}
+              <motion.p {...sharedReveal()}
+                
                 className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200"
               >
                 Our direction
               </motion.p>
 
-              <motion.h2
-                variants={reveal}
+              <motion.h2 {...sharedReveal()}
+                
                 className="mt-6 text-4xl font-semibold leading-[1.2] tracking-tight sm:text-5xl"
               >
                 Driven by purpose.
@@ -403,11 +381,11 @@ export default function AboutPage() {
             </motion.div>
 
             <div className="grid gap-16 md:grid-cols-2 md:gap-24">
-              <motion.div
-                variants={reveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="border-t border-white/20 pt-9"
               >
                 <Target className="h-9 w-9 text-emerald-200" />
@@ -423,11 +401,11 @@ export default function AboutPage() {
                 </h3>
               </motion.div>
 
-              <motion.div
-                variants={reveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="border-t border-white/20 pt-9"
               >
                 <Globe2 className="h-9 w-9 text-emerald-200" />
@@ -449,22 +427,22 @@ export default function AboutPage() {
         {/* CORE VALUES */}
         <section className="bg-gradient-to-br from-[#F7FAF7] via-white to-[#E3F0E7] px-5 py-24 sm:px-8 lg:py-36">
           <div className="mx-auto max-w-7xl">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="mb-20 max-w-2xl"
             >
-              <motion.p
-                variants={reveal}
+              <motion.p {...sharedReveal()}
+                
                 className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700"
               >
                 What we stand for
               </motion.p>
 
-              <motion.h2
-                variants={reveal}
+              <motion.h2 {...sharedReveal()}
+                
                 className="mt-6 text-4xl font-semibold leading-[1.2] tracking-tight text-[#103F3E] sm:text-5xl"
               >
                 The values behind
@@ -474,17 +452,17 @@ export default function AboutPage() {
               </motion.h2>
             </motion.div>
 
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
+            <motion.div {...sharedReveal()}
+              
+              
+              
+              
               className="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-4"
             >
               {values.map(({ icon: Icon, title, description }) => (
-                <motion.div
+                <motion.div {...sharedReveal()}
                   key={title}
-                  variants={reveal}
+                  
                   className="group"
                 >
                   <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-emerald-100 text-emerald-700 transition-all duration-300 group-hover:-translate-y-1 group-hover:from-emerald-600 group-hover:to-emerald-500 group-hover:text-white">
@@ -506,11 +484,11 @@ export default function AboutPage() {
 
         {/* CALL TO ACTION */}
         <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
             className="mx-auto max-w-7xl"
           >
             <CallToAction

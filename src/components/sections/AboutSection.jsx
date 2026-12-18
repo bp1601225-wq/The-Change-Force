@@ -1,19 +1,19 @@
 import { motion } from 'framer-motion';
 import { Globe2, BookOpen, TrendingUp, Award } from 'lucide-react';
-import { fadeInUp, staggerContainer } from '../../constants/animationVariants.js';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function AboutSection() {
   return (
     <section id="about" className="bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-                variants={staggerContainer}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
               >
-                <motion.div variants={fadeInUp} className="lg:col-span-6 ">
+                <motion.div {...sharedReveal()}  className="lg:col-span-6 ">
                   <div className="inline-block px-3 py-1 rounded-md bg-emerald-300 text-emerald-800 text-sm font-bold uppercase tracking-wider rounded-lg ">
                     About The Change Force
                   </div>
@@ -31,7 +31,7 @@ export default function AboutSection() {
                   </div>
                 </motion.div>
     
-                <motion.div variants={fadeInUp} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <motion.div {...sharedReveal()}  className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-3">
                     <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                       <BookOpen className="w-5 h-5" />

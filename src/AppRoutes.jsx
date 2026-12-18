@@ -6,7 +6,7 @@ import ContactPage from './pages/ContactPage.jsx';
 import DepartmentDetailPage from './pages/DepartmentDetailPage.jsx';
 import DepartmentsPage from './pages/DepartmentsPage.jsx';
 import DonatePage from './pages/DonatePage.jsx';
-import HomePage from './pages/HomePage.jsx';
+import HomePage from './pages/HomePage/HomePage.jsx';
 import JoinPage from './pages/JoinPage.jsx';
 import MissionVisionPage from './pages/MissionVisionPage.jsx';
 import OurApproachPage from './pages/OurApproachPage.jsx';

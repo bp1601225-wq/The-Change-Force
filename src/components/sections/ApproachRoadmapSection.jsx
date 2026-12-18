@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { fadeInUp, staggerContainer } from '../../constants/animationVariants.js';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function ApproachRoadmapSection() {
   return (
@@ -12,15 +12,15 @@ export default function ApproachRoadmapSection() {
                 <p className="text-slate-400 mt-3 text-lg">Our structured 5-step approach ensures lasting and measurable impact.</p>
               </div>
     
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={staggerContainer}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="grid grid-cols-1 md:grid-cols-5 gap-6"
               >
                 {/* Step 1 */}
-                <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
+                <motion.div {...sharedReveal()}  className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
                     <span className="text-3xl font-black text-emerald-400">01</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Identify Challenge</h3>
@@ -31,7 +31,7 @@ export default function ApproachRoadmapSection() {
                 </motion.div>
     
                 {/* Step 2 */}
-                <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
+                <motion.div {...sharedReveal()}  className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
                     <span className="text-3xl font-black text-emerald-400">02</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Explore Solutions</h3>
@@ -42,7 +42,7 @@ export default function ApproachRoadmapSection() {
                 </motion.div>
     
                 {/* Step 3 */}
-                <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
+                <motion.div {...sharedReveal()}  className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
                     <span className="text-3xl font-black text-amber-400">03</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Collaborate</h3>
@@ -53,7 +53,7 @@ export default function ApproachRoadmapSection() {
                 </motion.div>
     
                 {/* Step 4 */}
-                <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
+                <motion.div {...sharedReveal()}  className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
                     <span className="text-3xl font-black text-emerald-400">04</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Implement</h3>
@@ -64,7 +64,7 @@ export default function ApproachRoadmapSection() {
                 </motion.div>
     
                 {/* Step 5 */}
-                <motion.div variants={fadeInUp} className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
+                <motion.div {...sharedReveal()}  className="p-6 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex flex-col justify-between hover:bg-slate-800 transition-all">
                   <div>
                     <span className="text-3xl font-black text-emerald-400">05</span>
                     <h3 className="text-lg font-bold text-white mt-3 mb-2">Learn & Improve</h3>

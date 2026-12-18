@@ -1,15 +1,16 @@
 import { motion } from 'framer-motion';
 import { Heart, Handshake } from 'lucide-react';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function JoinCtaSection({ onOpenPartner, onOpenDonate }) {
   return (
     <section className="py-20 bg-gradient-to-tr from-emerald-900 via-emerald-900 to-slate-900 text-white relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+              <motion.div {...sharedReveal()}
+                
+                
+                
+                
                 className="max-w-3xl mx-auto space-y-6"
               >
                 <h2 className="text-3xl sm:text-5xl font-black tracking-tight">Join The Change</h2>

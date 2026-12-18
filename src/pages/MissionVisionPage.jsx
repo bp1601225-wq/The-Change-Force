@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 
 import PageHeader from '../components/ui/PageHeader.jsx';
+import { reveal as sharedReveal } from '../utils/utils.js';
 
 const statements = [
   {
@@ -282,12 +283,12 @@ export default function MissionVisionPage() {
               };
 
               return (
-                <motion.div
+                <motion.div {...sharedReveal()}
                   key={title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45 }}
+                  
+                  
+                  
+                  
                   className="group border-t border-slate-200 py-7 transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${styles[color]}`}>

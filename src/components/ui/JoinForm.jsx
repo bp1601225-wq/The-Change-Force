@@ -1,14 +1,16 @@
 
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import {
-  ArrowUpRight,
   CheckCircle2,
   HandHeart,
   MoveUpRight,
   Sparkles,
 } from 'lucide-react';
-import { createPartnerInterest } from '../../services/submissions.js';
+
+import { sendEmail } from '../../utils/sendEmail.js';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 const roleOptions = [
   'Partner With Us (Organization / School)',
@@ -16,32 +18,7 @@ const roleOptions = [
   'Support Our Initiatives (Expertise / Resources)',
 ];
 
-const initialState = {
-  fullName: '',
-  email: '',
-  phone: '',
-  organization: '',
-  areaOfInterest: roleOptions[0],
-  message: '',
-};
-
 const ease = [0.22, 1, 0.36, 1];
-
-const reveal = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75, ease },
-  },
-};
-
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12 },
-  },
-};
 
 const fieldClasses = `
   w-full rounded-xl border border-[#D6E2DA] bg-[#F7FAF7]
@@ -57,78 +34,60 @@ const labelClasses =
   'mb-2.5 block text-xs font-medium text-[#637C78]';
 
 export default function JoinForm() {
-  const [form, setForm] = useState(initialState);
-  const [error, setError] = useState('');
   const [status, setStatus] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+      organization: '',
+      areaOfInterest: roleOptions[0],
+      message: '',
+    },
+  });
 
-    setForm((current) => ({
-      ...current,
-      [name]: value,
-    }));
-
-    setError('');
+  const onSubmit = async (data) => {
     setStatus('');
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    if (
-      !form.fullName.trim() ||
-      !form.email.trim() ||
-      !form.message.trim()
-    ) {
-      setError('Please complete your name, email, and message.');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    setError('');
 
     try {
-      await createPartnerInterest({
-        fullName: form.fullName,
-        email: form.email,
-        role: form.areaOfInterest,
-        message: `Phone: ${form.phone || 'Not provided'}\nOrganization: ${form.organization || 'Not provided'}\n${form.message}`,
+      await sendEmail({
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        message: `
+Involvement: ${data.areaOfInterest}
+Organization: ${data.organization || 'Not provided'}
+Phone: ${data.phone || 'Not provided'}
+
+Message:
+${data.message}
+        `,
       });
 
       setStatus(
         'Thank you for reaching out. Your interest has been submitted successfully.'
       );
 
-      setForm(initialState);
-    } catch (submitError) {
-      setError(
-        submitError instanceof Error
-          ? submitError.message
-          : 'Something went wrong. Please try again.'
-      );
-    } finally {
-      setIsSubmitting(false);
+      reset();
+    } catch {
+      setStatus('Unable to submit your interest. Please try again.');
     }
   };
 
   return (
     <motion.div
-      variants={stagger}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.12 }}
+      {...sharedReveal()}
       className="grid overflow-hidden rounded-[22px] bg-white lg:grid-cols-[0.78fr_1.22fr]"
     >
       {/* INTRO PANEL */}
       <motion.aside
-        variants={reveal}
+        {...sharedReveal()}
         className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#103F3E] p-8 text-white sm:p-10 lg:p-12"
       >
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/[0.08]" />
@@ -187,31 +146,27 @@ export default function JoinForm() {
 
       {/* FORM */}
       <motion.form
-        variants={reveal}
-        onSubmit={handleSubmit}
+        {...sharedReveal()}
+        onSubmit={handleSubmit(onSubmit)}
         className="p-7 sm:p-10 lg:p-12 xl:p-14"
       >
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#287C68]">
-              Let's get acquainted
-            </p>
+        <div className="mb-10">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#287C68]">
+            Let's get acquainted
+          </p>
 
-            <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[#103F3E]">
-              Start a conversation.
-            </h3>
+          <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[#103F3E]">
+            Start a conversation.
+          </h3>
 
-            <p className="mt-2 text-sm text-[#637C78]">
-              A few details will help us get to know you.
-            </p>
-          </div>
-
-      
+          <p className="mt-2 text-sm text-[#637C78]">
+            A few details will help us get to know you.
+          </p>
         </div>
 
         <div className="space-y-7">
           {/* PERSONAL DETAILS */}
-          <motion.div variants={reveal}>
+          <motion.div {...sharedReveal()}>
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               01 / Personal details
             </p>
@@ -221,49 +176,64 @@ export default function JoinForm() {
                 <label htmlFor="fullName" className={labelClasses}>
                   Full name <span className="text-[#287C68]">*</span>
                 </label>
+
                 <input
                   id="fullName"
                   type="text"
-                  name="fullName"
-                  value={form.fullName}
-                  onChange={handleChange}
                   placeholder="Your full name"
                   autoComplete="name"
-                  required
                   className={fieldClasses}
+                  {...register('fullName', {
+                    required: 'Please enter your full name.',
+                  })}
                 />
+
+                {errors.fullName && (
+                  <p className="mt-2 text-xs text-red-600">
+                    {errors.fullName.message}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label htmlFor="email" className={labelClasses}>
                   Email address <span className="text-[#287C68]">*</span>
                 </label>
+
                 <input
                   id="email"
                   type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
                   placeholder="you@example.com"
                   autoComplete="email"
-                  required
                   className={fieldClasses}
+                  {...register('email', {
+                    required: 'Please enter your email address.',
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: 'Please enter a valid email address.',
+                    },
+                  })}
                 />
+
+                {errors.email && (
+                  <p className="mt-2 text-xs text-red-600">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label htmlFor="phone" className={labelClasses}>
                   Phone number
                 </label>
+
                 <input
                   id="phone"
                   type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
                   placeholder="+233 ..."
                   autoComplete="tel"
                   className={fieldClasses}
+                  {...register('phone')}
                 />
               </div>
 
@@ -271,22 +241,21 @@ export default function JoinForm() {
                 <label htmlFor="organization" className={labelClasses}>
                   Organization
                 </label>
+
                 <input
                   id="organization"
                   type="text"
-                  name="organization"
-                  value={form.organization}
-                  onChange={handleChange}
                   placeholder="Organization or school"
                   autoComplete="organization"
                   className={fieldClasses}
+                  {...register('organization')}
                 />
               </div>
             </div>
           </motion.div>
 
           {/* INVOLVEMENT */}
-          <motion.div variants={reveal}>
+          <motion.div {...sharedReveal()}>
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               02 / Your involvement
             </p>
@@ -297,9 +266,6 @@ export default function JoinForm() {
 
             <select
               id="areaOfInterest"
-              name="areaOfInterest"
-              value={form.areaOfInterest}
-              onChange={handleChange}
               className={`${fieldClasses} cursor-pointer appearance-none`}
               style={{
                 backgroundImage:
@@ -308,6 +274,7 @@ export default function JoinForm() {
                 backgroundPosition: 'right 15px center',
                 backgroundSize: '18px',
               }}
+              {...register('areaOfInterest')}
             >
               {roleOptions.map((role) => (
                 <option key={role} value={role}>
@@ -318,7 +285,7 @@ export default function JoinForm() {
           </motion.div>
 
           {/* MESSAGE */}
-          <motion.div variants={reveal}>
+          <motion.div {...sharedReveal()}>
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#637C78]">
               03 / Your message
             </p>
@@ -330,45 +297,44 @@ export default function JoinForm() {
 
             <textarea
               id="message"
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="Share your ideas, experience or what inspires you to work with us..."
               rows={4}
-              required
+              placeholder="Share your ideas, experience or what inspires you to work with us..."
               className={`${fieldClasses} min-h-[130px] resize-y leading-7`}
+              {...register('message', {
+                required: 'Please enter your message.',
+              })}
             />
+
+            {errors.message && (
+              <p className="mt-2 text-xs text-red-600">
+                {errors.message.message}
+              </p>
+            )}
           </motion.div>
         </div>
 
         {/* FEEDBACK */}
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-6 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700"
-            role="alert"
-          >
-            <span className="font-semibold">!</span>
-            <p>{error}</p>
-          </motion.div>
-        )}
-
         {status && (
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm leading-6 text-emerald-800"
+            className={`mt-6 flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${
+              status.startsWith('Thank')
+                ? 'border-emerald-100 bg-emerald-50 text-emerald-800'
+                : 'border-red-100 bg-red-50 text-red-700'
+            }`}
             role="status"
           >
-            <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
+            {status.startsWith('Thank') && (
+              <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
+            )}
             <p>{status}</p>
           </motion.div>
         )}
 
         {/* SUBMIT */}
         <motion.div
-          variants={reveal}
+          {...sharedReveal()}
           className="mt-8 flex flex-col justify-between gap-5 border-t border-[#F7FAF7] pt-7 sm:flex-row sm:items-center"
         >
           <p className="max-w-[260px] text-xs leading-6 text-[#637C78]">
@@ -383,8 +349,10 @@ export default function JoinForm() {
             whileTap={!isSubmitting ? { scale: 0.98 } : {}}
             className="inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl bg-[#103F3E] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#287C68] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? 'Submitting...' : 'Submit your interest'}
+            {isSubmitting ? 'Sending...' : 'Submit your interest'}
+
             {!isSubmitting && <MoveUpRight size={17} />}
+
             {isSubmitting && (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
             )}

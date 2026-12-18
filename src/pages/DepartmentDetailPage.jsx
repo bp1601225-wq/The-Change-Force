@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import PageHeader from '../components/ui/PageHeader.jsx';
 import NotFoundPage from '../components/ui/NotFoundPage.jsx';
+import { reveal as sharedReveal } from '../utils/utils.js';
 
 const departments = {
 
@@ -96,11 +97,11 @@ export default function DepartmentDetailPage() {
 
       <section className="px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
+            
           >
             <div className="flex items-center gap-4">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E3F0E7] text-[#287C68]">

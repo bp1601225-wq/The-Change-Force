@@ -1,6 +1,7 @@
 
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
+import { reveal as sharedReveal } from '../../utils/utils.js';
 
 export default function PageHeader({ eyebrow, title, description, accent }) {
   return (
@@ -38,10 +39,10 @@ export default function PageHeader({ eyebrow, title, description, accent }) {
               </span>
             )}
           </motion.h1>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.42, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          <motion.div {...sharedReveal()}
+            
+            
+            
             className="mt-8 h-px w-20 origin-left bg-[#D99A35]"
           />
         </div>
