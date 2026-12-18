@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "the-change-force",
   "main": "src/worker.js",
-  "compatibility_date": "2026-12-17",
+  "compatibility_date": "2026-12-18",
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
@@ -13,6 +13,10 @@
   "routes": [
     {
       "pattern": "thechangeforce.com/*",
+      "zone_name": "thechangeforce.com"
+    },
+    {
+      "pattern": "www.thechangeforce.com/*",
       "zone_name": "thechangeforce.com"
     }
   ]

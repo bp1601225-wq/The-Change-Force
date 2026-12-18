@@ -1,0 +1,10 @@
+{
+  "description": "A professional NGO website that showcases its mission, programs, and impact, helping supporters learn about its work and find ways to get involved.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
