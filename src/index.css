@@ -302,9 +302,9 @@ h1 em, h2 em {
   width: 35px;
 }
 
-.avatar-stack span:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80'); }
-.avatar-stack span:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80'); }
-.avatar-stack span:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'); }
+.avatar-stack span:nth-child(1) { background-image: url("./assets/images/classroom-instructor.webp"); }
+.avatar-stack span:nth-child(2) { background-image: url("./assets/images/student-team.webp"); }
+.avatar-stack span:nth-child(3) { background-image: url("./assets/images/student-workshop.png"); }
 
 .hero-note p {
   color: var(--muted);
@@ -965,6 +965,163 @@ h2 {
   padding-top: 88px;
 }
 
+.page-impact {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.impact-featured {
+  background: white;
+  border: 1px solid #e0e6e2;
+  box-shadow: 0 20px 60px rgba(22, 65, 48, .07);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  min-width: 0;
+}
+
+.impact-featured-copy {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 4.2vw, 64px);
+}
+
+.impact-featured-copy h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(36px, 4.1vw, 56px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  margin: 14px 0 20px;
+}
+
+.impact-featured-copy > p:not(.impact-detail) {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.impact-featured-copy .impact-detail {
+  border-top: 1px solid #e0e6e2;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  margin-top: 21px;
+  padding-top: 21px;
+}
+
+.impact-featured-copy .button {
+  margin-top: 28px;
+}
+
+.impact-carousel {
+  aspect-ratio: 4 / 3;
+  background: var(--green-dark);
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.impact-carousel > img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  user-select: none;
+  width: 100%;
+}
+
+.impact-carousel-arrow {
+  align-items: center;
+  background: rgba(251, 252, 249, .94);
+  border: 1px solid rgba(7, 95, 67, .12);
+  border-radius: 50%;
+  color: var(--green-dark);
+  display: flex;
+  height: 46px;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background .2s ease, color .2s ease;
+  width: 46px;
+}
+
+.impact-carousel-arrow:hover {
+  background: var(--green);
+  color: white;
+}
+
+.impact-carousel-arrow:focus-visible,
+.impact-carousel-pagination button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.impact-carousel-arrow.previous {
+  left: 18px;
+}
+
+.impact-carousel-arrow.previous svg {
+  transform: rotate(180deg);
+}
+
+.impact-carousel-arrow.next {
+  right: 18px;
+}
+
+.impact-carousel-pagination {
+  align-items: center;
+  background: rgba(6, 67, 51, .72);
+  border-radius: 999px;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  left: 50%;
+  padding: 9px 12px;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.impact-carousel-pagination button {
+  background: rgba(255, 255, 255, .72);
+  border: 0;
+  border-radius: 999px;
+  height: 7px;
+  padding: 0;
+  transition: background .2s ease, width .2s ease;
+  width: 7px;
+}
+
+.impact-carousel-pagination button.active {
+  background: var(--orange);
+  width: 22px;
+}
+
+.impact-support-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.impact-support-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.impact-support-card .impact-image {
+  height: 250px;
+}
+
+.impact-support-card .impact-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .page-impact .impact-card-copy > p {
   min-height: 0;
 }
@@ -973,6 +1130,11 @@ h2 {
   border-top: 1px solid #e0e6e2;
   margin-top: 20px;
   padding-top: 20px;
+}
+
+.impact-support-card .impact-card-copy > a {
+  margin-top: auto;
+  padding-top: 22px;
 }
 
 .collaboration {
@@ -1067,6 +1229,9 @@ h2 {
   .hero-copy { width: 76%; }
   .impact-card-copy { padding: 24px; }
   .impact-card h3 { font-size: 18px; }
+  .impact-featured { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  .impact-featured-copy { padding: 32px; }
+  .impact-featured-copy h2 { font-size: clamp(34px, 4vw, 44px); }
   .about { gap: 55px; }
   .approach { grid-template-columns: 1fr; }
   .approach-intro > p { max-width: 500px; }
@@ -1119,6 +1284,9 @@ h2 {
   .impact, .about, .approach { padding-bottom: 82px; padding-top: 82px; }
   .section-heading { align-items: start; flex-direction: column; gap: 25px; }
   .impact-grid { grid-template-columns: 1fr; }
+  .impact-featured { grid-template-columns: 1fr; }
+  .impact-featured-copy { padding: clamp(28px, 6vw, 48px); }
+  .impact-support-card .impact-image { height: 230px; }
   .impact-image { height: 310px; }
   .impact-card p { min-height: 0; }
   .about { grid-template-columns: 1fr; }
@@ -1140,6 +1308,13 @@ h2 {
   .brand span { display: none; }
   .hero-copy { padding-bottom: 145px; }
   .hero-card { max-width: calc(100% - 48px); }
+  .impact-support-grid { grid-template-columns: 1fr; }
+  .impact-featured-copy { padding: 26px 22px 30px; }
+  .impact-featured-copy h2 { font-size: 36px; }
+  .impact-support-card .impact-image { height: 240px; }
+  .impact-carousel-arrow { height: 40px; width: 40px; }
+  .impact-carousel-arrow.previous { left: 12px; }
+  .impact-carousel-arrow.next { right: 12px; }
   .impact-image { height: 240px; }
   .about-visual { min-height: 470px; }
   .about-caption { width: calc(100% + 2px); }
@@ -1165,4 +1340,44 @@ h2 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .hero-background { transform: none !important; }
+}
+
+
+.impact-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-carousel .impact-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #171717;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.impact-carousel-arrow.previous {
+  left: 15px;
+}
+
+.impact-carousel-arrow.next {
+  right: 15px;
+}
+
+.impact-carousel-arrow.previous svg {
+  transform: rotate(180deg);
+}
+
+.impact-carousel-arrow:hover {
+  background: #f0f0f0;
 }

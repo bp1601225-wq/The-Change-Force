@@ -1,5 +1,8 @@
 {
   "description": "A professional NGO website that showcases its mission, programs, and impact, helping supporters learn about its work and find ways to get involved.",
+  "icons": {
+    "icon": "%BASE_URL%tcf-logo.png?v=2"
+  },
   "robots": {
     "index": false
   },
